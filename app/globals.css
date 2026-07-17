@@ -81,3 +81,63 @@ footer { margin:0 clamp(24px,5vw,80px); padding:35px 0; display:flex; align-item
 @media (max-width:1100px) { .site-shell { grid-template-columns:88px minmax(0,1fr); } .sidebar { padding:25px 17px; align-items:center; } .brand>span:last-child,.nav-label,.lesson-link>span:last-child,.side-progress { display:none; } .lesson-link { justify-content:center; padding:8px; } .hero { grid-template-columns:1fr; } .hero-board { width:min(720px,100%); } .practice-grid { grid-template-columns:1fr; } .practice-side { display:grid; grid-template-columns:repeat(2,1fr); } .coach { grid-column:1/-1; } }
 @media (max-width:760px) { .site-shell { display:block; } .sidebar { display:none; } .topbar { height:62px; padding:0 18px; position:sticky; top:0; z-index:30; } .mobile-brand { display:block; font-size:12px; } .topbar nav { display:none; } .hero { min-height:auto; padding:60px 20px; display:block; } .hero h1 { font-size:clamp(42px,14vw,62px); } .hero-desc { font-size:13px; } .hero-board { height:370px; margin-top:45px; } .hero-photo { inset:25px 0 15px 30px; } .hero-histogram { width:180px; } .floating-note { right:0; min-width:180px; } .flow-strip { margin:0 20px; grid-template-columns:repeat(2,1fr); gap:20px 0; } .flow-strip>p { grid-column:1/-1; } .flow-strip>div { padding-left:15px; } .section { padding:78px 20px; } .section-heading { align-items:flex-start; flex-direction:column; } .practice-card { padding:14px; border-radius:20px; } .compare-stage { height:420px; } .photo-note { left:12px; right:12px; max-width:none; } .adjustment { grid-template-columns:70px 1fr 42px; } .practice-side { display:grid; grid-template-columns:1fr; } .coach { grid-column:auto; } .course-grid,.diagnosis-grid { grid-template-columns:1fr; } .course-card { min-height:225px; } .export-section { grid-template-columns:1fr; gap:35px; } .export-cards { grid-template-columns:1fr; } footer { margin:0 20px; align-items:flex-start; flex-direction:column; } footer a { margin-left:0; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
+
+/* Selected direction: compact practice workbook */
+.topbar { justify-content:flex-start; }
+.breadcrumb { margin:0; color:#778079; font-size:10px; }
+.breadcrumb span { margin:0 7px; color:#b1b8b2; }
+.breadcrumb b { color:var(--ink); }
+.topbar nav { margin-left:auto; }
+.lab-badge { padding:8px 10px; border:1px solid #cdd5ca; border-radius:9px; color:var(--green); background:#fff; font-size:8px; font-weight:900; letter-spacing:.1em; }
+.workspace { min-height:calc(100vh - 72px); padding:30px clamp(24px,3.2vw,48px) 48px; background:#eef1eb; scroll-margin-top:0; }
+.workspace-heading { min-height:118px; display:flex; justify-content:space-between; align-items:flex-end; gap:35px; }
+.workspace-heading h1 { margin:7px 0 6px; font-size:clamp(28px,3.2vw,46px); line-height:1.1; letter-spacing:-.055em; }
+.workspace-heading>div>p:last-child { margin:0; color:var(--muted); font-size:11px; }
+.lesson-progress { flex:0 0 255px; padding:13px 15px; border:1px solid #dce2d7; border-radius:14px; background:rgba(255,255,255,.65); }
+.lesson-progress>span { display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; color:var(--muted); font-size:9px; }
+.lesson-progress b { color:var(--ink); font-size:11px; }
+.workspace .practice-grid { grid-template-columns:minmax(0,1.5fr) minmax(290px,.68fr); align-items:start; gap:18px; }
+.workspace .practice-card { padding:18px; border-radius:22px; box-shadow:0 14px 36px rgba(30,48,38,.075); }
+.workspace .card-head { align-items:flex-start; }
+.workspace .card-head h2 { margin:10px 0 4px; font-size:20px; letter-spacing:-.04em; }
+.workspace .card-head p { margin:0; color:var(--muted); font-size:9px; }
+.workspace .compare-stage { height:430px; background:#6d7777; }
+.photo-image { position:absolute; inset:0; width:100%; height:100%; background-image:url("/lightroom-landscape.jpg"); background-position:center; background-size:cover; }
+.before-image { filter:saturate(.5) brightness(.62) contrast(.94) hue-rotate(-5deg); }
+.after-image { filter:saturate(1.06) brightness(1.06) contrast(1.05); }
+.workspace .photo-pill { z-index:9; }
+.workspace .after-pill { left:18px; }
+.workspace .before-pill { left:auto; right:18px; }
+.workspace .photo-note { max-width:220px; }
+.photo-credit { position:absolute; z-index:8; left:14px; bottom:12px; padding:6px 8px; border-radius:7px; color:rgba(255,255,255,.82); background:rgba(18,29,24,.55); backdrop-filter:blur(7px); font-size:7px; letter-spacing:.04em; }
+.workspace .adjustments { margin-top:15px; gap:10px; }
+.workspace .practice-side { gap:12px; }
+.workspace .panel { padding:16px; border-radius:17px; background:rgba(255,255,255,.88); }
+.workspace .histogram { height:78px; }
+.workspace .panel-tip { margin-top:11px; padding-top:11px; }
+.workspace .check { padding:7px 0; }
+.next-tools>div:last-child { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+.next-tools a { min-height:58px; padding:9px; display:flex; flex-direction:column; justify-content:flex-end; border-radius:10px; background:#f1f4ee; }
+.next-tools b,.next-tools small { display:block; }
+.next-tools b { font-size:9px; }
+.next-tools small { margin-top:3px; color:var(--muted); font-size:7px; }
+.workspace .coach { padding:14px 15px; border-radius:17px; }
+.workspace .coach>span { width:38px; height:38px; }
+.course-section { background:var(--bg); }
+
+@media (max-width:1100px) {
+  .workspace .practice-grid { grid-template-columns:1fr; }
+  .workspace .practice-side { display:grid; grid-template-columns:repeat(2,1fr); }
+  .workspace .next-tools { grid-column:1/-1; }
+}
+
+@media (max-width:760px) {
+  .breadcrumb,.lab-badge { display:none; }
+  .workspace { min-height:auto; padding:28px 16px 65px; }
+  .workspace-heading { align-items:flex-start; flex-direction:column; }
+  .lesson-progress { width:100%; flex-basis:auto; }
+  .workspace .practice-side { grid-template-columns:1fr; }
+  .workspace .next-tools { grid-column:auto; }
+  .workspace .compare-stage { height:430px; }
+  .photo-credit { bottom:105px; }
+}

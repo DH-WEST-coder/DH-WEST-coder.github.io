@@ -63,43 +63,37 @@ export default function Home() {
       <main id="top">
         <header className="topbar">
           <a className="mobile-brand" href="#top">빛을 읽는 연습</a>
-          <nav aria-label="주요 메뉴"><a href="#course">학습 순서</a><a href="#diagnosis">문제 해결</a><a href="#export">내보내기</a></nav>
-          <a className="top-cta" href="#practice">첫 보정 시작</a>
+          <p className="breadcrumb">코스 <span>/</span> 현상 모듈 <span>/</span> <b>빛 보정 기초</b></p>
+          <nav aria-label="주요 메뉴"><a href="#course">전체 코스</a><a href="#diagnosis">문제 해결</a><a href="#export">내보내기</a></nav>
+          <span className="lab-badge">LAB 03</span>
         </header>
 
-        <section className="hero">
-          <div className="hero-copy">
-            <p className="eyebrow">사진 입문자를 위한 Lightroom 워크북</p>
-            <h1>슬라이더를 외우지 말고,<br /><em>빛의 관계</em>를 고치세요.</h1>
-            <p className="hero-desc">사진을 불러오고, 좋은 컷을 고르고, 빛과 색을 다듬어 내보내는 흐름부터. 각 기능 뒤에는 “왜 내 사진이 이상하지?”에 답하는 실전 예시가 붙습니다.</p>
-            <div className="hero-actions"><a className="button primary" href="#practice">실습으로 시작</a><a className="button secondary" href="#course">전체 순서 보기</a></div>
-          </div>
-          <div className="hero-board" aria-label="라이트룸 학습 흐름 미리보기">
-            <div className="hero-histogram"><span>HISTOGRAM</span><div>{bars.map((height, i) => <i key={i} style={{ height: `${height}%` }} />)}</div><small>검정 <b>중간톤</b> 흰색</small></div>
-            <div className="hero-photo"><div className="abstract-scene bright"><span className="sun" /><span className="ridge one" /><span className="ridge two" /><span className="water" /></div><span className="photo-pill">AFTER</span></div>
-            <div className="floating-note"><b>오늘의 원칙</b><p>히스토그램은 지도.<br />최종 판단은 사진.</p></div>
-          </div>
-        </section>
-
-        <section className="flow-strip" aria-label="4단계 기본 흐름">
-          <p><strong>한 장이 완성되는 순서</strong><small>4-step workflow</small></p>
-          {["불러오기", "셀렉", "현상", "내보내기"].map((item, index) => <div key={item}><span>0{index + 1}</span><b>{item}</b></div>)}
-        </section>
-
-        <section className="section practice-section" id="practice">
-          <div className="section-heading">
-            <div><p className="eyebrow">Lesson 03 · 빛 보정 기초</p><h2>인물은 어둡고, 하늘은 너무 밝아요</h2></div>
-            <p>노출과 하이라이트를 구분하면 하늘은 살리고 피사체는 밝힐 수 있습니다.</p>
+        <section className="workspace" id="practice">
+          <div className="workspace-heading">
+            <div>
+              <p className="eyebrow">Lesson 03 · Develop</p>
+              <h1>사진이 어둡고, 하늘은 너무 밝아요</h1>
+              <p>노출과 하이라이트를 구분하면 하늘의 결은 살리고 암부는 자연스럽게 밝힐 수 있습니다.</p>
+            </div>
+            <div className="lesson-progress">
+              <span><small>오늘의 실습</small><b>{completeCount} / 4 완료</b></span>
+              <div className="progress-track"><i style={{ width: `${completeCount * 25}%` }} /></div>
+            </div>
           </div>
           <div className="practice-grid">
             <article className="practice-card">
-              <div className="card-head"><span className="tag">문제 해결 예시</span><span className="hint">손잡이를 움직여 비교</span></div>
+              <div className="card-head">
+                <div><span className="tag">문제 해결 예시</span><h2>밝기보다 먼저 관계를 봅니다</h2><p>기능 학습: 노출 · 하이라이트 · 그림자</p></div>
+                <span className="hint">사진을 좌우로 비교</span>
+              </div>
               <div className="compare-stage">
-                <div className="compare-layer before"><div className="abstract-scene"><span className="sun" /><span className="ridge one" /><span className="ridge two" /><span className="water" /><span className="subject" /></div><span className="photo-pill">BEFORE</span></div>
-                <div className="compare-layer after" style={{ clipPath: `inset(0 ${100 - compare}% 0 0)` }}><div className="abstract-scene bright" style={{ filter: afterFilter }}><span className="sun" /><span className="ridge one" /><span className="ridge two" /><span className="water" /><span className="subject" /></div><span className="photo-pill after-pill">AFTER</span></div>
+                <div className="compare-layer before"><div className="photo-image before-image" /></div>
+                <div className="compare-layer after" style={{ clipPath: `inset(0 ${100 - compare}% 0 0)` }}><div className="photo-image after-image" style={{ filter: afterFilter }} /></div>
+                <span className="photo-pill after-pill">AFTER</span><span className="photo-pill before-pill">BEFORE · RAW</span>
                 <span className="compare-line" style={{ left: `${compare}%` }} /><span className="compare-handle" style={{ left: `${compare}%` }}>↔</span>
                 <input className="compare-input" type="range" min="8" max="92" value={compare} onChange={(event) => setCompare(Number(event.target.value))} aria-label="보정 전후 비교" />
                 <div className="photo-note"><b>왜 이렇게 조절하나요?</b>전체 노출은 조금 올리고 하이라이트는 낮춰 밝은 하늘의 결을 지킵니다.</div>
+                <a className="photo-credit" href="https://unsplash.com/photos/EKIyHUrUHWU" target="_blank" rel="noreferrer">Photo · Adriel Kloppenburg</a>
               </div>
               <div className="adjustments">
                 <Adjustment label="노출" value={exposure} min={-100} max={100} display={`${exposure >= 0 ? "+" : ""}${(exposure / 100).toFixed(2)}`} onChange={setExposure} />
@@ -122,6 +116,10 @@ export default function Home() {
                     <label className="check" key={item}><input type="checkbox" checked={checks[index]} onChange={() => setChecks((current) => current.map((checked, i) => i === index ? !checked : checked))} /><span>{item}</span><small>{checks[index] ? "완료" : "대기"}</small></label>
                   ))}
                 </div>
+              </section>
+              <section className="panel next-tools">
+                <div className="panel-title"><h3>다음에 연결되는 도구</h3><span>기능별 학습</span></div>
+                <div><a href="#mask"><b>마스킹</b><small>하늘만 선택</small></a><a href="#preset"><b>프리셋</b><small>설정 재사용</small></a><a href="#export"><b>내보내기</b><small>용도별 저장</small></a></div>
               </section>
               <section className="coach"><span>?</span><div><b>코치 한마디</b><p>숫자보다 경계와 피부색을 먼저 보세요. 자연스러우면 그 값이 맞습니다.</p></div></section>
             </aside>
