@@ -38,7 +38,24 @@ test("3단계 프로세스와 핵심 안전 원칙을 포함한다", async () =>
 test("운영 체크리스트와 폴더 규칙을 포함한다", async () => {
   const response = await render();
   const html = await response.text();
-  for (const text of ["01_ORIGINAL", "02_CATALOG", "03_EXPORT_3000", "촬영 작업 완료 체크"]) {
+  for (const text of [
+    "위탁촬영",
+    "99_기타위탁",
+    "동아리 프로젝트",
+    "렛미인감",
+    "스리부룩북",
+    "품평회_컨테스트",
+    "증명사진",
+    "출사",
+    "기타",
+    "01_1학기",
+    "연도 / 학기 / 행사명",
+    "MM-DD_행사명",
+    "01_ORIGINAL",
+    "02_CATALOG",
+    "03_EXPORT_3000",
+    "촬영 작업 완료 체크",
+  ]) {
     assert.match(html, new RegExp(text));
   }
 });

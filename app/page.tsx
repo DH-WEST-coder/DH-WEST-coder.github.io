@@ -205,18 +205,91 @@ export default function Home() {
       </section>
 
       <section className="storage-section">
-        <div>
+        <div className="storage-heading">
           <p className="section-index light">04 / STORAGE RULE</p>
           <h2>폴더도 모두가<br />같은 언어로</h2>
-          <p className="storage-lead">날짜를 앞에 두면 자동으로 시간순 정렬됩니다. 행사명은 검색할 수 있게 짧고 구체적으로 씁니다.</p>
+          <p className="storage-lead">
+            먼저 활동 성격으로 나누고, 그 안에서 날짜와 행사명으로 찾습니다.
+            번호를 앞에 붙이면 누구의 컴퓨터에서도 같은 순서로 정렬됩니다.
+          </p>
         </div>
-        <div className="folder-tree" aria-label="권장 폴더 구조">
-          <p><span>▾</span> <b>2026</b></p>
-          <p className="depth-1"><span>▾</span> <b>2026-07-17_행사명</b></p>
-          <p className="depth-2"><span>└</span> 01_ORIGINAL <em>촬영 원본 전체</em></p>
-          <p className="depth-2"><span>└</span> 02_CATALOG <em>카탈로그 · XMP</em></p>
-          <p className="depth-2"><span>└</span> 03_EXPORT_3000 <em>Google 포토 공유본</em></p>
-          <p className="depth-2"><span>└</span> README.txt <em>촬영자 · 셀렉자 · 링크</em></p>
+
+        <div className="category-grid">
+          <article>
+            <span>01</span>
+            <h3>위탁촬영</h3>
+            <ul>
+              <li>01_학생회</li>
+              <li>02_학생위탁</li>
+              <li>03_축제</li>
+              <li>04_스타디움</li>
+              <li>05_OT</li>
+              <li>99_기타위탁</li>
+            </ul>
+            <p><b>기타위탁</b>은 학생 외 위탁 중 축제·스타디움·OT에 속하지 않는 촬영입니다.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>동아리 프로젝트</h3>
+            <ul>
+              <li>01_렛미인감</li>
+              <li>02_스리부룩북</li>
+              <li>03_품평회_컨테스트</li>
+              <li>04_증명사진</li>
+            </ul>
+            <p>매년 반복되는 동아리 고유 활동은 이름을 바꾸지 않고 같은 폴더를 사용합니다.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>출사</h3>
+            <ul>
+              <li>정기출사</li>
+              <li>번개출사</li>
+              <li>합동출사</li>
+            </ul>
+            <p>장소보다 활동 성격을 먼저 구분하고, 실제 장소는 행사 폴더명에 적습니다.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>기타</h3>
+            <ul>
+              <li>내부 기록</li>
+              <li>장비 테스트</li>
+              <li>분류 대기</li>
+            </ul>
+            <p>위탁·프로젝트·출사 어디에도 속하지 않을 때만 사용합니다. 위탁촬영의 기타위탁과 구분합니다.</p>
+          </article>
+        </div>
+
+        <div className="naming-rule">
+          <div>
+            <span>FOLDER HIERARCHY</span>
+            <b>연도 / 학기 / 행사명</b>
+            <p>1학기는 01_1학기, 2학기는 02_2학기로 고정해 정렬 순서를 유지합니다.</p>
+          </div>
+          <div>
+            <span>EVENT FOLDER FORMAT</span>
+            <b>MM-DD_행사명</b>
+            <p>연도와 학기는 상위 폴더에 있으므로 반복하지 않습니다. 공백 대신 밑줄을 사용합니다.</p>
+          </div>
+        </div>
+
+        <div className="folder-tree" aria-label="권장 폴더 계층 예시">
+          <p><span>▾</span> <b>PHOTO_ARCHIVE</b></p>
+          <p className="depth-1"><span>▾</span> <b>2026</b></p>
+          <p className="depth-2"><span>▾</span> <b>01_1학기</b></p>
+          <p className="depth-3"><span>▾</span> <b>01_위탁촬영</b></p>
+          <p className="depth-4"><span>▾</span> <b>03_축제</b></p>
+          <p className="depth-5"><span>▾</span> <b>05-18_봄축제</b></p>
+          <p className="depth-6"><span>└</span> 01_ORIGINAL <em>촬영 원본 전체</em></p>
+          <p className="depth-6"><span>└</span> 02_CATALOG <em>카탈로그 · XMP</em></p>
+          <p className="depth-6"><span>└</span> 03_EXPORT_3000 <em>Google 포토 공유본</em></p>
+          <p className="depth-6"><span>└</span> README.txt <em>촬영자 · 셀렉자 · 공유 링크</em></p>
+        </div>
+
+        <div className="classification-note">
+          <b>정리 순서</b>
+          <p>연도 선택 → 1·2학기 선택 → 위탁·프로젝트·출사·기타 선택 → 세부 분류 → 행사 폴더 생성</p>
         </div>
       </section>
 
