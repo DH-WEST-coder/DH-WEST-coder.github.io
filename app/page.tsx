@@ -217,7 +217,7 @@ export default function Home() {
         <div className="category-grid">
           <article>
             <span>01</span>
-            <h3>위탁촬영</h3>
+            <h3>위탁</h3>
             <ul>
               <li>01_학생회</li>
               <li>02_학생위탁</li>
@@ -230,14 +230,14 @@ export default function Home() {
           </article>
           <article>
             <span>02</span>
-            <h3>동아리 프로젝트</h3>
+            <h3>내부활동</h3>
             <ul>
               <li>01_렛미인감</li>
               <li>02_스리부룩북</li>
               <li>03_품평회_컨테스트</li>
               <li>04_증명사진</li>
             </ul>
-            <p>매년 반복되는 동아리 고유 활동은 이름을 바꾸지 않고 같은 폴더를 사용합니다.</p>
+            <p>동아리 안에서 운영하는 고유 활동입니다. 매년 같은 명칭과 번호를 유지합니다.</p>
           </article>
           <article>
             <span>03</span>
@@ -278,18 +278,26 @@ export default function Home() {
           <p><span>▾</span> <b>PHOTO_ARCHIVE</b></p>
           <p className="depth-1"><span>▾</span> <b>2026</b></p>
           <p className="depth-2"><span>▾</span> <b>01_1학기</b></p>
-          <p className="depth-3"><span>▾</span> <b>01_위탁촬영</b></p>
-          <p className="depth-4"><span>▾</span> <b>03_축제</b></p>
-          <p className="depth-5"><span>▾</span> <b>05-18_봄축제</b></p>
-          <p className="depth-6"><span>└</span> 01_ORIGINAL <em>촬영 원본 전체</em></p>
-          <p className="depth-6"><span>└</span> 02_CATALOG <em>카탈로그 · XMP</em></p>
-          <p className="depth-6"><span>└</span> 03_EXPORT_3000 <em>Google 포토 공유본</em></p>
-          <p className="depth-6"><span>└</span> README.txt <em>촬영자 · 셀렉자 · 공유 링크</em></p>
+          <p className="depth-3"><span>▸</span> <b>01_위탁</b> <em>외부 요청 촬영</em></p>
+          <p className="depth-3"><span>▸</span> <b>02_내부활동</b> <em>동아리 자체 활동</em></p>
+          <p className="depth-3"><span>▸</span> <b>03_출사</b> <em>정기·번개·합동 출사</em></p>
+          <p className="depth-3"><span>▸</span> <b>04_기타</b> <em>나머지 내부 기록</em></p>
+          <p className="depth-2"><span>▸</span> <b>02_2학기</b></p>
+        </div>
+
+        <div className="event-folder-example">
+          <p><span>행사 폴더 예시</span><b>2026 / 01_1학기 / 01_위탁 / 03_축제 / 05-18_봄축제</b></p>
+          <ul>
+            <li>01_ORIGINAL <em>촬영 원본 전체</em></li>
+            <li>02_CATALOG <em>카탈로그 · XMP</em></li>
+            <li>03_EXPORT_3000 <em>Google 포토 공유본</em></li>
+            <li>README.txt <em>촬영자 · 셀렉자 · 공유 링크</em></li>
+          </ul>
         </div>
 
         <div className="classification-note">
           <b>정리 순서</b>
-          <p>연도 선택 → 1·2학기 선택 → 위탁·프로젝트·출사·기타 선택 → 세부 분류 → 행사 폴더 생성</p>
+          <p>연도 선택 → 1·2학기 선택 → 위탁·내부활동·출사·기타 선택 → 세부 분류 → 행사 폴더 생성</p>
         </div>
       </section>
 

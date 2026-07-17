@@ -234,6 +234,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
 .folder-tree .depth-5 { padding-left: 145px; color: #bbb9b1; }
 .folder-tree .depth-6 { padding-left: 175px; color: #aaa89f; }
 .folder-tree em { float: right; color: #7f7f78; font-size: 10px; font-style: normal; }
+.event-folder-example { margin-top: 20px; display: grid; grid-template-columns: 1.1fr .9fr; border: 1px solid #474741; background: #20201c; }
+.event-folder-example > p { margin: 0; padding: 28px; border-right: 1px solid #474741; }
+.event-folder-example > p span, .event-folder-example > p b { display: block; }
+.event-folder-example > p span { color: var(--orange); font-size: 9px; font-weight: 900; letter-spacing: .15em; }
+.event-folder-example > p b { margin-top: 17px; color: var(--yellow); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; line-height: 1.65; }
+.event-folder-example ul { margin: 0; padding: 20px 28px; display: grid; gap: 8px; list-style: none; }
+.event-folder-example li { color: #d4d3ca; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+.event-folder-example em { float: right; color: #77776f; font-size: 9px; font-style: normal; }
 .classification-note { margin-top: 20px; padding: 20px 24px; display: flex; gap: 30px; border-left: 4px solid var(--orange); background: #272722; }
 .classification-note b { flex: 0 0 auto; color: var(--yellow); font-size: 12px; }
 .classification-note p { margin: 0; color: #d3d2ca; font-size: 12px; }
@@ -325,6 +333,9 @@ footer a { margin-left: auto; font-size: 12px; font-weight: 900; }
   .naming-rule > div + div { border-top: 1px solid #51514a; border-left: 0; }
   .folder-tree { padding: 20px 15px; overflow-x: auto; }
   .folder-tree p { min-width: 600px; }
+  .event-folder-example { grid-template-columns: 1fr; }
+  .event-folder-example > p { border-right: 0; border-bottom: 1px solid #474741; }
+  .event-folder-example em { float: none; margin-left: 10px; }
   .classification-note { align-items: flex-start; flex-direction: column; gap: 8px; }
   .checklist-heading { align-items: flex-start; flex-direction: column; }
   .progress { width: 100%; text-align: left; }
