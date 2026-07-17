@@ -9,10 +9,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const base = new URL(`${protocol}://${host}`);
   return {
     metadataBase: base,
-    title: "빛을 읽는 연습 | Lightroom 입문 워크북",
-    description: "왜 Lightroom을 쓰는지부터 실제 화면 위치, 셀렉, 현상, 마스킹과 내보내기까지 직접 익히는 입문 워크북.",
-    openGraph: { title: "빛을 읽는 연습", description: "실제 화면과 웹 실습으로 배우는 Lightroom 입문 워크북", type: "website", images: [{ url: new URL("/og.png", base), width: 1200, height: 630, alt: "빛을 읽는 연습 Lightroom 워크북" }] },
-    twitter: { card: "summary_large_image", title: "빛을 읽는 연습", description: "실제 화면과 웹 실습으로 배우는 Lightroom 입문 워크북", images: [new URL("/og.png", base)] },
+    title: "PHOTO ARCHIVE | 동아리 사진 관리 가이드",
+    description: "동아리 사진을 잃지 않고, 빠르게 고르고, 가볍게 공유하는 3단계 사진 관리 프로세스.",
+    openGraph: { title: "PHOTO ARCHIVE", description: "셀렉 · 공유 · 백업, 동아리 사진 관리의 하나의 약속", type: "website", images: [{ url: new URL("/og-photo-archive.png", base), width: 1200, height: 630, alt: "PHOTO ARCHIVE 동아리 사진 관리 가이드" }] },
+    twitter: { card: "summary_large_image", title: "PHOTO ARCHIVE", description: "셀렉 · 공유 · 백업, 동아리 사진 관리의 하나의 약속", images: [new URL("/og-photo-archive.png", base)] },
   };
 }
 
