@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 async function render() {
@@ -23,4 +24,16 @@ test("핵심 학습 콘텐츠를 포함한다", async () => {
   const response = await render();
   const html = await response.text();
   for (const text of ["불러오기", "셀렉", "현상", "마스킹", "프리셋", "내보내기", "히스토그램"]) assert.match(html, new RegExp(text));
+});
+
+test("여섯 실습의 조작 안내를 포함한다", async () => {
+  const source = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  for (const text of [
+    "가져오기 전에 보관 방식을 먼저 정합니다",
+    "현재 사진 평가",
+    "밝기보다 먼저 관계를 봅니다",
+    "마스크 방식",
+    "프리셋 만들기",
+    "용도에 맞는 파일을 만듭니다",
+  ]) assert.match(source, new RegExp(text));
 });
