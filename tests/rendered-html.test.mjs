@@ -23,10 +23,10 @@ test("Lightroom 워크북을 서버 렌더링한다", async () => {
 test("핵심 학습 콘텐츠를 포함한다", async () => {
   const response = await render();
   const html = await response.text();
-  for (const text of ["불러오기", "셀렉", "현상", "마스킹", "프리셋", "내보내기", "히스토그램"]) assert.match(html, new RegExp(text));
+  for (const text of ["왜 Lightroom인가", "불러오기", "셀렉", "현상", "마스킹", "프리셋", "내보내기", "히스토그램"]) assert.match(html, new RegExp(text));
 });
 
-test("여섯 실습의 조작 안내를 포함한다", async () => {
+test("여섯 기능 실습의 조작 안내를 포함한다", async () => {
   const source = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
   for (const text of [
     "가져오기 전에 보관 방식을 먼저 정합니다",
@@ -36,4 +36,15 @@ test("여섯 실습의 조작 안내를 포함한다", async () => {
     "프리셋 만들기",
     "용도에 맞는 파일을 만듭니다",
   ]) assert.match(source, new RegExp(text));
+});
+
+test("실제 화면 가이드와 기기 저장 기능을 포함한다", async () => {
+  const response = await render();
+  const html = await response.text();
+  assert.match(html, /실제 Lightroom Classic/);
+  assert.match(html, /한 번 조절하고, 여러 장에 적용/);
+  const source = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  assert.match(source, /library-loupe\.jpg/);
+  assert.match(source, /localStorage/);
+  assert.match(source, /증상으로 바로 찾기/);
 });

@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type LessonProps = { onComplete: () => void; completed: boolean };
 
 const lessons = [
+  { no: "00", key: "why", title: "왜 Lightroom인가", note: "사진 작업의 전체 흐름", time: "5분" },
   { no: "01", key: "import", title: "불러오기", note: "원본과 카탈로그 이해", time: "6분" },
   { no: "02", key: "select", title: "셀렉", note: "좋은 컷을 고르는 기준", time: "8분" },
   { no: "03", key: "develop", title: "기본 현상", note: "빛과 색을 다듬는 법", time: "12분" },
@@ -16,10 +17,18 @@ const lessons = [
 const bars = [12, 20, 32, 52, 77, 94, 82, 68, 50, 34, 20, 11];
 
 export default function Home() {
-  const [active, setActive] = useState(0);
-  const [completed, setCompleted] = useState([false, false, false, false, false, false]);
+  const [active, setActive] = useStoredState("lr-active-lesson", 0);
+  const [completed, setCompleted] = useStoredState("lr-completed", [false, false, false, false, false, false, false]);
+  const [issue, setIssue] = useStoredState<"sky" | "yellow" | "noise">("lr-quick-issue", "sky");
   const lesson = lessons[active];
   const doneCount = completed.filter(Boolean).length;
+  const total = lessons.length;
+
+  useEffect(() => {
+    if (completed.length !== 6) return;
+    setCompleted([false, ...completed]);
+    setActive((current) => Math.min(current + 1, lessons.length - 1));
+  }, [completed, setActive, setCompleted]);
 
   const markComplete = () => {
     setCompleted((current) => current.map((done, index) => index === active ? true : done));
@@ -29,6 +38,12 @@ export default function Home() {
     markComplete();
     setActive((current) => Math.min(current + 1, lessons.length - 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const resetCourse = () => {
+    if (!window.confirm("이 기기에 저장된 진도와 모든 실습값을 초기화할까요?")) return;
+    Object.keys(window.localStorage).filter((key) => key.startsWith("lr-")).forEach((key) => window.localStorage.removeItem(key));
+    window.location.reload();
   };
 
   return (
@@ -54,9 +69,9 @@ export default function Home() {
           ))}
         </nav>
         <div className="side-progress">
-          <span><small>전체 진도</small><b>{doneCount}/6</b></span>
-          <div className="progress-track"><i style={{ width: `${doneCount / 6 * 100}%` }} /></div>
-          <p>{doneCount === 6 ? "첫 보정 코스 완료." : "각 실습을 끝내면 진도가 표시됩니다."}</p>
+          <span><small>전체 진도</small><b>{doneCount}/{total}</b></span>
+          <div className="progress-track"><i style={{ width: `${doneCount / total * 100}%` }} /></div>
+          <p>{doneCount === total ? "첫 보정 코스 완료." : "진도와 조절값은 이 기기에 저장됩니다."}</p>
         </div>
       </aside>
 
@@ -64,7 +79,7 @@ export default function Home() {
         <header className="topbar">
           <button className="mobile-brand" onClick={() => setActive(0)}>빛을 읽는 연습</button>
           <p className="breadcrumb">코스 <span>/</span> {lesson.title} <span>/</span> <b>{lesson.note}</b></p>
-          <div className="top-progress"><span>{Math.round(doneCount / 6 * 100)}%</span><div className="progress-track"><i style={{ width: `${doneCount / 6 * 100}%` }} /></div></div>
+          <div className="top-progress"><span>{Math.round(doneCount / total * 100)}%</span><div className="progress-track"><i style={{ width: `${doneCount / total * 100}%` }} /></div></div>
           <span className="lab-badge">LAB {lesson.no}</span>
         </header>
 
@@ -74,6 +89,7 @@ export default function Home() {
               <p className="eyebrow">Lesson {lesson.no} · {lesson.key}</p>
               <h1>{lesson.title}</h1>
               <p>{lesson.note}. 설명을 읽고 바로 조작해 결과를 확인하세요.</p>
+              <span className={`mode-label ${active === 0 ? "actual" : ""}`}>{active === 0 ? "실제 화면 + 웹 실습" : "학습용 웹 시뮬레이션"}</span>
             </div>
             <div className={`status-chip ${completed[active] ? "done" : ""}`}>
               <span>{completed[active] ? "✓" : lesson.no}</span>
@@ -82,40 +98,141 @@ export default function Home() {
           </div>
 
           <div className="module-shell">
-            <div hidden={active !== 0}><ImportLesson onComplete={markComplete} completed={completed[0]} /></div>
-            <div hidden={active !== 1}><SelectLesson onComplete={markComplete} completed={completed[1]} /></div>
-            <div hidden={active !== 2}><DevelopLesson onComplete={markComplete} completed={completed[2]} /></div>
-            <div hidden={active !== 3}><MaskLesson onComplete={markComplete} completed={completed[3]} /></div>
-            <div hidden={active !== 4}><PresetLesson onComplete={markComplete} completed={completed[4]} /></div>
-            <div hidden={active !== 5}><ExportLesson onComplete={markComplete} completed={completed[5]} /></div>
+            <div hidden={active !== 0}><WhyLesson onComplete={markComplete} completed={completed[0]} /></div>
+            <div hidden={active !== 1}><ImportLesson onComplete={markComplete} completed={completed[1]} /></div>
+            <div hidden={active !== 2}><SelectLesson onComplete={markComplete} completed={completed[2]} /></div>
+            <div hidden={active !== 3}><DevelopLesson onComplete={markComplete} completed={completed[3]} /></div>
+            <div hidden={active !== 4}><MaskLesson onComplete={markComplete} completed={completed[4]} /></div>
+            <div hidden={active !== 5}><PresetLesson onComplete={markComplete} completed={completed[5]} /></div>
+            <div hidden={active !== 6}><ExportLesson onComplete={markComplete} completed={completed[6]} /></div>
           </div>
 
           <div className="lesson-footer">
             <button className="text-button" onClick={() => setActive((current) => Math.max(0, current - 1))} disabled={active === 0}>이전 단계</button>
             <p><b>코치 노트</b> 숫자는 출발점입니다. 사진의 의도와 자연스러움을 마지막 기준으로 삼으세요.</p>
-            {active < 5
+            {active < lessons.length - 1
               ? <button className="primary-action" onClick={goNext}>완료하고 다음 단계</button>
               : <button className="primary-action" onClick={markComplete}>전체 코스 완료</button>}
           </div>
         </section>
 
         <section className="reference-section">
-          <div><p className="eyebrow">Quick reference</p><h2>막힐 때 바로 확인</h2></div>
-          <article><span>빛</span><h3>하늘이 하얗게 날아감</h3><p>하이라이트와 흰색을 낮추고 클리핑 경고를 확인합니다.</p></article>
-          <article><span>색</span><h3>실내 사진이 노랗게 보임</h3><p>색온도를 낮추고 흰색·회색 물체를 기준으로 맞춥니다.</p></article>
-          <article><span>결</span><h3>야경 노이즈가 심함</h3><p>암부를 과하게 밝히지 말고 노이즈 감소와 샤프닝을 분리합니다.</p></article>
+          <div><p className="eyebrow">Trouble finder</p><h2>증상으로 바로 찾기</h2><p>보이는 문제를 고르면 먼저 확인할 도구와 순서를 알려드립니다.</p></div>
+          <div className="issue-buttons" role="tablist" aria-label="사진 문제 선택">
+            <button className={issue === "sky" ? "active" : ""} onClick={() => setIssue("sky")}>하늘이 하얗다</button>
+            <button className={issue === "yellow" ? "active" : ""} onClick={() => setIssue("yellow")}>실내가 노랗다</button>
+            <button className={issue === "noise" ? "active" : ""} onClick={() => setIssue("noise")}>야경이 거칠다</button>
+          </div>
+          <article className="issue-result">
+            <span>{issue === "sky" ? "빛" : issue === "yellow" ? "색" : "결"}</span>
+            <h3>{issue === "sky" ? "밝은 영역의 정보부터 회복" : issue === "yellow" ? "흰색 기준으로 색온도 교정" : "암부를 무리하게 밝히지 않기"}</h3>
+            <ol>
+              {(issue === "sky"
+                ? ["클리핑 경고 확인", "하이라이트 낮추기", "필요하면 하늘 마스크"]
+                : issue === "yellow"
+                  ? ["중립색 물체 찾기", "색온도 낮추기", "피부색 다시 확인"]
+                  : ["노출 과상승 취소", "노이즈 감소 조절", "샤프닝은 가장자리에만"]).map((step) => <li key={step}>{step}</li>)}
+            </ol>
+          </article>
         </section>
 
-        <footer><strong>빛을 읽는 연습</strong><p>불러오기 → 셀렉 → 현상 → 마스킹 → 프리셋 → 내보내기</p><a href="#top">맨 위로 ↑</a></footer>
+        <footer><strong>빛을 읽는 연습</strong><p>이유 → 불러오기 → 셀렉 → 현상 → 마스킹 → 프리셋 → 내보내기</p><button onClick={resetCourse}>진도 초기화</button><a href="#top">맨 위로 ↑</a></footer>
       </main>
     </div>
   );
 }
 
+const screenPoints = [
+  { x: 70, y: 8, title: "모듈 전환", text: "라이브러리에서 고르고 현상에서 보정합니다. 상단 모듈 이름이 현재 작업 공간을 알려줍니다." },
+  { x: 47, y: 43, title: "사진 작업 영역", text: "사진을 크게 보면서 노출, 색, 구도와 시선의 흐름을 판단하는 중심 공간입니다." },
+  { x: 88, y: 17, title: "히스토그램", text: "왼쪽은 어두운 영역, 오른쪽은 밝은 영역입니다. 양 끝의 잘림을 먼저 확인합니다." },
+  { x: 40, y: 91, title: "평가와 선택", text: "별점과 플래그로 좋은 컷을 표시합니다. 많이 찍고 빠르게 좁히는 Lightroom의 핵심입니다." },
+  { x: 88, y: 50, title: "오른쪽 패널", text: "선택한 사진의 정보와 조정 도구가 모입니다. 필요한 패널만 열어 순서대로 작업합니다." },
+] as const;
+
+function WhyLesson({ onComplete, completed }: LessonProps) {
+  const [point, setPoint] = useStoredState("lr-why-point", 0);
+  const [visited, setVisited] = useStoredState<number[]>("lr-why-visited", [0]);
+  const [scenario, setScenario] = useStoredState<"series" | "single" | "composite">("lr-why-scenario", "series");
+  const [batch, setBatch] = useStoredState("lr-why-batch", false);
+  const selectPoint = (index: number) => {
+    setPoint(index);
+    setVisited((current) => current.includes(index) ? current : [...current, index]);
+  };
+
+  return (
+    <div className="intro-stack">
+      <section className="why-hero">
+        <div>
+          <span className="tag">00 · Why Lightroom</span>
+          <h2>한 장을 예쁘게 만드는 앱이 아니라<br />사진 작업 전체를 정리하는 도구입니다</h2>
+          <p>가져오기, 좋은 컷 선택, 원본 보존 보정, 여러 장 동기화, 용도별 내보내기를 한 흐름으로 연결합니다.</p>
+        </div>
+        <div className="workflow-ribbon" aria-label="Lightroom 작업 흐름">
+          {["모으기", "고르기", "다듬기", "통일하기", "내보내기"].map((item, index) => <span key={item}><b>{index + 1}</b>{item}</span>)}
+        </div>
+      </section>
+
+      <div className="why-grid">
+        <article className="lesson-card">
+          <CardHeader tag="판단 01" title="언제 Lightroom을 쓰나요?" note="사진 수와 작업 목적이 기준입니다." />
+          <div className="scenario-list">
+            <button className={scenario === "series" ? "active" : ""} onClick={() => setScenario("series")}><b>RAW 사진 200장</b><small>선별하고 같은 분위기로 정리</small></button>
+            <button className={scenario === "single" ? "active" : ""} onClick={() => setScenario("single")}><b>휴대폰 사진 1장</b><small>밝기와 필터만 빠르게 수정</small></button>
+            <button className={scenario === "composite" ? "active" : ""} onClick={() => setScenario("composite")}><b>사진 여러 장 합성</b><small>개체를 지우고 레이어로 제작</small></button>
+          </div>
+          <div className="tool-answer">
+            <span>추천 도구</span>
+            <b>{scenario === "series" ? "Lightroom" : scenario === "single" ? "휴대폰 기본 편집기" : "Photoshop"}</b>
+            <p>{scenario === "series" ? "많은 사진을 관리하고 같은 보정을 일괄 적용하기 좋습니다." : scenario === "single" ? "사진 한두 장의 단순 수정이라면 Lightroom이 꼭 필요하지 않습니다." : "픽셀 단위 수정, 합성, 텍스트 작업은 Photoshop이 더 적합합니다."}</p>
+          </div>
+        </article>
+
+        <article className="lesson-card">
+          <CardHeader tag="체험 02" title="한 번 조절하고, 여러 장에 적용" note="일관성과 속도가 Lightroom을 쓰는 큰 이유입니다." />
+          <div className={`batch-strip ${batch ? "applied" : ""}`}>
+            {[0,1,2].map((item) => <div key={item}><span style={{ backgroundPosition: `${36 + item * 15}% center` }} /><small>{batch ? "같은 톤 적용" : "촬영 원본"}</small></div>)}
+          </div>
+          <button className="batch-button" onClick={() => setBatch((value) => !value)}>{batch ? "원본으로 되돌리기" : "세 장에 같은 보정 적용"}</button>
+          <div className="nondestructive-note"><b>원본 보존 편집</b><p>보정값만 기록하므로 언제든 원래 상태로 돌아갈 수 있습니다.</p></div>
+        </article>
+      </div>
+
+      <article className="lesson-card actual-screen-card">
+        <div className="actual-screen-heading">
+          <CardHeader tag="실제 화면" title="Lightroom Classic에서 위치 먼저 익히기" note="번호를 눌러 실제 작업 영역의 역할을 확인하세요." />
+          <span>실제 Lightroom Classic · macOS</span>
+        </div>
+        <div className="screen-tour">
+          <img src="/lightroom-ui/library-loupe.jpg" alt="Lightroom Classic 라이브러리 작업 화면" loading="lazy" />
+          {screenPoints.map((item, index) => (
+            <button key={item.title} className={point === index ? "active" : ""} style={{ left: `${item.x}%`, top: `${item.y}%` }} onClick={() => selectPoint(index)} aria-label={`${index + 1}. ${item.title}`}>{index + 1}</button>
+          ))}
+        </div>
+        <div className="screen-explainer" aria-live="polite">
+          <span>{point + 1}</span>
+          <div><b>{screenPoints[point].title}</b><p>{screenPoints[point].text}</p></div>
+          <small>{visited.length}/5 확인</small>
+        </div>
+      </article>
+
+      <div className="why-bottom">
+        <div className="why-principles">
+          <div><span>관리</span><b>수백 장을 한곳에서</b></div>
+          <div><span>안전</span><b>원본은 그대로</b></div>
+          <div><span>일관성</span><b>같은 룩을 빠르게</b></div>
+          <div><span>출력</span><b>용도별 파일 생성</b></div>
+        </div>
+        <CompletePanel completed={completed} disabled={visited.length < 3 || !batch} onComplete={onComplete} title="입문 준비 완료" detail={`${visited.length}/5 위치 확인 · 일괄 보정 체험`} />
+      </div>
+    </div>
+  );
+}
+
 function ImportLesson({ onComplete, completed }: LessonProps) {
-  const [mode, setMode] = useState<"classic" | "cloud">("classic");
-  const [preview, setPreview] = useState<"standard" | "one" | "smart">("one");
-  const [source, setSource] = useState("카메라 메모리 카드");
+  const [mode, setMode] = useStoredState<"classic" | "cloud">("lr-import-mode", "classic");
+  const [preview, setPreview] = useStoredState<"standard" | "one" | "smart">("lr-import-preview", "one");
+  const [source, setSource] = useStoredState("lr-import-source", "카메라 메모리 카드");
   const ready = source.length > 0 && preview.length > 0;
 
   return (
@@ -158,10 +275,10 @@ function SelectLesson({ onComplete, completed }: LessonProps) {
     ["A01", "50% 48%", .82], ["A02", "45% 42%", .92], ["A03", "58% 43%", 1.05],
     ["A04", "52% 55%", .72], ["A05", "38% 50%", .98], ["A06", "66% 47%", .88],
   ] as const;
-  const [selected, setSelected] = useState(2);
-  const [ratings, setRatings] = useState([0, 0, 4, 0, 0, 0]);
-  const [flags, setFlags] = useState([false, false, true, false, false, false]);
-  const [filter, setFilter] = useState<"all" | "picked">("all");
+  const [selected, setSelected] = useStoredState("lr-select-shot", 2);
+  const [ratings, setRatings] = useStoredState("lr-select-ratings", [0, 0, 4, 0, 0, 0]);
+  const [flags, setFlags] = useStoredState("lr-select-flags", [false, false, true, false, false, false]);
+  const [filter, setFilter] = useStoredState<"all" | "picked">("lr-select-filter", "all");
   const visible = shots.map((shot, index) => ({ shot, index })).filter(({ index }) => filter === "all" || flags[index]);
 
   return (
@@ -198,11 +315,11 @@ function SelectLesson({ onComplete, completed }: LessonProps) {
 }
 
 function DevelopLesson({ onComplete, completed }: LessonProps) {
-  const [compare, setCompare] = useState(56);
-  const [exposure, setExposure] = useState(42);
-  const [highlights, setHighlights] = useState(-38);
-  const [shadows, setShadows] = useState(26);
-  const [checks, setChecks] = useState([true, false, false]);
+  const [compare, setCompare] = useStoredState("lr-develop-compare", 56);
+  const [exposure, setExposure] = useStoredState("lr-develop-exposure", 42);
+  const [highlights, setHighlights] = useStoredState("lr-develop-highlights", -38);
+  const [shadows, setShadows] = useStoredState("lr-develop-shadows", 26);
+  const [checks, setChecks] = useStoredState("lr-develop-checks", [true, false, false]);
   const afterFilter = useMemo(() => `brightness(${1 + exposure / 280}) saturate(1.06) contrast(${1 + Math.abs(highlights) / 850})`, [exposure, highlights]);
 
   return (
@@ -229,9 +346,9 @@ function DevelopLesson({ onComplete, completed }: LessonProps) {
 }
 
 function MaskLesson({ onComplete, completed }: LessonProps) {
-  const [mask, setMask] = useState<"sky" | "subject" | "radial" | "brush">("sky");
-  const [overlay, setOverlay] = useState(48);
-  const [amount, setAmount] = useState(-24);
+  const [mask, setMask] = useStoredState<"sky" | "subject" | "radial" | "brush">("lr-mask-type", "sky");
+  const [overlay, setOverlay] = useStoredState("lr-mask-overlay", 48);
+  const [amount, setAmount] = useStoredState("lr-mask-amount", -24);
 
   return (
     <div className="lesson-grid">
@@ -268,9 +385,9 @@ function PresetLesson({ onComplete, completed }: LessonProps) {
     film: { title: "Soft Film", filter: "brightness(1.03) saturate(.78) contrast(.9) sepia(.16)", note: "부드러운 필름톤" },
     night: { title: "Deep Blue", filter: "brightness(.82) saturate(.92) contrast(1.18) hue-rotate(8deg)", note: "차분한 야간톤" },
   };
-  const [preset, setPreset] = useState<keyof typeof presets>("clean");
-  const [name, setName] = useState("나의 첫 프리셋");
-  const [settings, setSettings] = useState([true, true, false, true]);
+  const [preset, setPreset] = useStoredState<keyof typeof presets>("lr-preset-style", "clean");
+  const [name, setName] = useStoredState("lr-preset-name", "나의 첫 프리셋");
+  const [settings, setSettings] = useStoredState("lr-preset-settings", [true, true, false, true]);
   const current = presets[preset];
 
   return (
@@ -304,9 +421,9 @@ function ExportLesson({ onComplete, completed }: LessonProps) {
     archive: { title: "소장용", format: "JPEG", edge: 0, quality: 100, color: "sRGB", note: "최대 해상도 보관" },
     print: { title: "인쇄용", format: "TIFF", edge: 0, quality: 100, color: "Adobe RGB", note: "후속 편집·출력" },
   };
-  const [profile, setProfile] = useState<keyof typeof profiles>("share");
-  const [quality, setQuality] = useState(92);
-  const [sharpen, setSharpen] = useState(true);
+  const [profile, setProfile] = useStoredState<keyof typeof profiles>("lr-export-profile", "share");
+  const [quality, setQuality] = useStoredState("lr-export-quality", 92);
+  const [sharpen, setSharpen] = useStoredState("lr-export-sharpen", true);
   const current = profiles[profile];
   const estimate = Math.max(1, Math.round((current.edge || 6000) * quality / 70000));
 
@@ -360,4 +477,27 @@ function PhotoCompare({ compare, onCompare, afterFilter, note }: { compare: numb
 
 function Adjustment({ label, value, min = -100, max = 100, display, onChange }: { label: string; value: number; min?: number; max?: number; display: string; onChange: (value: number) => void }) {
   return <label className="adjustment"><span>{label}</span><input type="range" min={min} max={max} value={value} onChange={(event) => onChange(Number(event.target.value))} /><b>{display}</b></label>;
+}
+
+function useStoredState<T>(key: string, initialValue: T) {
+  const [value, setValue] = useState<T>(initialValue);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(key);
+      if (saved !== null) setValue(JSON.parse(saved) as T);
+    } catch {
+      window.localStorage.removeItem(key);
+    } finally {
+      setLoaded(true);
+    }
+  }, [key]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    window.localStorage.setItem(key, JSON.stringify(value));
+  }, [key, loaded, value]);
+
+  return [value, setValue] as const;
 }
