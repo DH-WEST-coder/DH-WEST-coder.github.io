@@ -17,21 +17,21 @@ test("사진 관리 가이드를 한국어로 렌더링한다", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<html lang="ko">/i);
-  assert.match(html, /PHOTO ARCHIVE/);
-  assert.match(html, /동아리 사진 관리 가이드/);
+  assert.match(html, /동아리 사진 정리 방법/);
+  assert.match(html, /연도 → 학기 → 활동 분류 → 행사명/);
 });
 
 test("3단계 프로세스와 핵심 안전 원칙을 포함한다", async () => {
   const response = await render();
   const html = await response.text();
   for (const text of [
-    "로컬에서 셀렉",
-    "온라인 배포",
+    "컴퓨터로 원본 복사",
+    "셀렉과 보정",
+    "Google 포토에 공유",
     "NAS에 백업",
     "장축 3000px",
-    "원본에서 내보내되",
-    "촬영 원본 전체를 NAS에 백업",
-    "CLUB_WEB_3000",
+    "원본에서 공유용 JPEG를 새로 만든다",
+    "원본 전체를 보관",
   ]) assert.match(html, new RegExp(text));
 });
 
@@ -49,12 +49,12 @@ test("운영 체크리스트와 폴더 규칙을 포함한다", async () => {
     "03_출사",
     "04_기타",
     "01_1학기",
-    "연도 / 학기 / 행사명",
+    "연도 → 학기 → 활동 분류 → 행사명",
     "MM-DD_행사명",
     "01_ORIGINAL",
     "02_CATALOG",
     "03_EXPORT_3000",
-    "촬영 작업 완료 체크",
+    "실제 작업 순서",
   ]) {
     assert.match(html, new RegExp(text));
   }
