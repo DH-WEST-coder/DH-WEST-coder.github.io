@@ -425,44 +425,120 @@ function ImportLesson({ onComplete, completed }: LessonProps) {
 
 function SelectLesson({ onComplete, completed }: LessonProps) {
   const shots = [
-    ["A01", "50% 48%", .82], ["A02", "45% 42%", .92], ["A03", "58% 43%", 1.05],
-    ["A04", "52% 55%", .72], ["A05", "38% 50%", .98], ["A06", "66% 47%", .88],
+    ["A01", "50% 48%", .82, "표정이 굳고 초점이 약함"], ["A02", "45% 42%", .92, "구도는 좋지만 눈을 감음"], ["A03", "58% 43%", 1.05, "표정·초점·빛이 가장 안정적"],
+    ["A04", "52% 55%", .72, "하이라이트가 강하고 흔들림"], ["A05", "38% 50%", .98, "자연스러운 표정, 여백이 많음"], ["A06", "66% 47%", .88, "순간은 좋지만 수평이 기울어짐"],
+  ] as const;
+  const selectSteps = [
+    { title: "격자로 훑기", short: "스캔", text: "G 격자 보기에서 중복, 흔들림, 눈 감은 컷을 먼저 찾습니다. 이때 완벽한 1장을 고르려 하지 마세요." },
+    { title: "크게 확인", short: "확대", text: "E 확대경 보기에서 표정과 초점을 확인합니다. 썸네일이 좋아 보여도 크게 보면 결과가 달라집니다." },
+    { title: "후보끼리 비교", short: "비교", text: "C 비교 보기로 두 장, N 통람 보기로 여러 장을 나란히 놓습니다. 비슷한 컷은 상대 비교가 빠릅니다." },
+    { title: "평가 표시", short: "평가", text: "P는 선택, X는 제외, U는 플래그 해제입니다. 별점은 품질, 플래그는 이번 작업의 채택 여부로 나누면 덜 헷갈립니다." },
+    { title: "최종 필터", short: "확정", text: "특성 필터에서 선택 플래그와 별점 3점 이상만 남깁니다. 이 묶음이 현상 단계로 넘어갑니다." },
   ] as const;
   const [selected, setSelected] = useStoredState("lr-select-shot", 2);
   const [ratings, setRatings] = useStoredState("lr-select-ratings", [0, 0, 4, 0, 0, 0]);
-  const [flags, setFlags] = useStoredState("lr-select-flags", [false, false, true, false, false, false]);
-  const [filter, setFilter] = useStoredState<"all" | "picked">("lr-select-filter", "all");
-  const visible = shots.map((shot, index) => ({ shot, index })).filter(({ index }) => filter === "all" || flags[index]);
+  const [flags, setFlags] = useStoredState<("none" | "pick" | "reject")[]>("lr-select-flags-v2", ["none", "none", "pick", "reject", "none", "none"]);
+  const [filter, setFilter] = useStoredState<"all" | "picked" | "rated">("lr-select-filter", "all");
+  const [view, setView] = useStoredState<"grid" | "loupe" | "compare" | "survey">("lr-select-view", "grid");
+  const [step, setStep] = useStoredState("lr-select-step", 0);
+  const [seen, setSeen] = useStoredState<number[]>("lr-select-seen", [0]);
+  const [compareWith, setCompareWith] = useStoredState("lr-select-compare", 4);
+  const pickCount = flags.filter((flag) => flag === "pick").length;
+  const ratedCount = ratings.filter((rating) => rating > 0).length;
+  const visible = shots.map((shot, index) => ({ shot, index })).filter(({ index }) => filter === "all" || (filter === "picked" ? flags[index] === "pick" : ratings[index] >= 3));
+  const currentStep = selectSteps[step];
+  const visitStep = (index: number) => {
+    setStep(index);
+    setSeen((current) => current.includes(index) ? current : [...current, index]);
+  };
+  const changeView = (nextView: typeof view) => {
+    setView(nextView);
+    visitStep(nextView === "grid" ? 0 : nextView === "loupe" ? 1 : 2);
+  };
+  const setFlag = (value: "none" | "pick" | "reject") => {
+    setFlags((current) => current.map((flag, index) => index === selected ? value : flag));
+    visitStep(3);
+  };
+  const ready = seen.length === 5 && pickCount > 0 && ratedCount >= 2 && filter !== "all";
 
   return (
-    <div className="lesson-grid select-layout">
-      <article className="lesson-card main-card">
-        <CardHeader tag="02 · Select" title="좋은 컷은 크게 보고, 빠르게 표시합니다" note="G는 격자, E는 확대경. 별점과 플래그를 함께 씁니다." />
-        <div className="toolbar">
-          <div><button className={filter === "all" ? "selected" : ""} onClick={() => setFilter("all")}>전체 {shots.length}</button><button className={filter === "picked" ? "selected" : ""} onClick={() => setFilter("picked")}>선택 {flags.filter(Boolean).length}</button></div>
-          <span>선택 컷 <b>{shots[selected][0]}</b></span>
+    <div className="select-course">
+      <section className="lesson-card select-guide-card">
+        <CardHeader tag="02 · Select" title="많이 찍고, 기준으로 좁힙니다" note="Lightroom Classic 라이브러리의 보기·평가·필터 흐름을 그대로 연습합니다." />
+        <div className="select-stepper" role="tablist" aria-label="셀렉 5단계">
+          {selectSteps.map((item, index) => <button key={item.title} aria-label={`${index + 1}단계 ${item.title}`} className={step === index ? "active" : ""} onClick={() => visitStep(index)}><span>{seen.includes(index) ? "✓" : index + 1}</span><b>{item.short}</b></button>)}
         </div>
-        <div className="contact-sheet">
-          {visible.map(({ shot, index }) => (
-            <button key={shot[0]} className={`shot ${selected === index ? "active" : ""}`} onClick={() => setSelected(index)}>
-              <span className="shot-image" style={{ backgroundPosition: shot[1], filter: `brightness(${shot[2]}) saturate(${.78 + index * .06})` }} />
-              <span className="shot-meta"><b>{shot[0]}</b><small>{ratings[index] ? `${ratings[index]}★` : "미평가"}</small></span>
-              {flags[index] && <i>선택</i>}
-            </button>
-          ))}
+        <div className="lr-library-sim">
+          <header className="library-module-bar">
+            <span className="lr-logo">LrC</span><b>라이브러리</b><span>현상</span><span>지도</span><small>학습용 Lightroom Classic UI</small>
+          </header>
+          <aside className="library-left-panel">
+            <strong>카탈로그</strong><span>모든 사진 <b>{shots.length}</b></span><span className="selected">이전 가져오기 <b>{shots.length}</b></span>
+            <strong>폴더</strong><span>2026_Portrait</span><strong>컬렉션</strong><span>첫 셀렉 연습</span>
+          </aside>
+          <div className="library-filter-bar">
+            <b>라이브러리 필터</b>
+            <button className={filter === "all" ? "active" : ""} onClick={() => setFilter("all")}>없음 · 전체</button>
+            <button className={filter === "picked" ? "active" : ""} onClick={() => { setFilter("picked"); visitStep(4); }}>⚑ 선택 {pickCount}</button>
+            <button className={filter === "rated" ? "active" : ""} onClick={() => { setFilter("rated"); visitStep(4); }}>★ 3점 이상</button>
+          </div>
+          <main className={`library-canvas view-${view}`}>
+            {view === "loupe" ? (
+              <div className="loupe-view">
+                <span className="loupe-image" style={{ backgroundPosition: shots[selected][1], filter: `brightness(${shots[selected][2]}) saturate(${.78 + selected * .06})` }} />
+                <p><b>{shots[selected][0]}</b>{shots[selected][3]}</p>
+              </div>
+            ) : view === "compare" ? (
+              <div className="compare-view">
+                {[selected, compareWith].map((index, position) => <button key={`${index}-${position}`} onClick={() => position === 1 && setCompareWith((compareWith + 1) % shots.length)}><span style={{ backgroundPosition: shots[index][1], filter: `brightness(${shots[index][2]})` }} /><b>{position === 0 ? "SELECT" : "CANDIDATE"} · {shots[index][0]}</b><small>{shots[index][3]}</small></button>)}
+              </div>
+            ) : (
+              <div className={`contact-sheet ${view === "survey" ? "survey-sheet" : ""}`}>
+                {visible.length ? visible.map(({ shot, index }) => (
+                  <button key={shot[0]} className={`shot ${selected === index ? "active" : ""} ${flags[index] === "reject" ? "rejected" : ""}`} onClick={() => { setSelected(index); if (view === "survey") visitStep(2); }}>
+                    <span className="shot-image" style={{ backgroundPosition: shot[1], filter: `brightness(${shot[2]}) saturate(${.78 + index * .06})` }} />
+                    <span className="shot-meta"><b>{shot[0]}</b><small>{ratings[index] ? `${ratings[index]}★` : "미평가"}</small></span>
+                    {flags[index] === "pick" && <i>⚑ 선택</i>}{flags[index] === "reject" && <i className="reject-mark">× 제외</i>}
+                  </button>
+                )) : <div className="empty-filter">조건에 맞는 사진이 없습니다.<button onClick={() => setFilter("all")}>전체 보기</button></div>}
+              </div>
+            )}
+          </main>
+          <aside className="library-right-panel">
+            <strong>히스토그램</strong><div className="mini-histogram">{bars.slice(1,9).map((height,index) => <i key={index} style={{ height: `${height}%` }} />)}</div>
+            <strong>빠른 현상</strong><span>저장된 사전 설정</span><span>화이트 밸런스</span><span>톤 조정</span>
+            <strong>메타데이터</strong><small>1/500초 · f/2.8 · ISO 200</small>
+          </aside>
+          <div className="library-toolbar">
+            <div>{([["grid","G","격자"],["loupe","E","확대경"],["compare","C","비교"],["survey","N","통람"]] as const).map(([key,shortcut,label]) => <button key={key} className={view === key ? "active" : ""} onClick={() => changeView(key)}><kbd>{shortcut}</kbd>{label}</button>)}</div>
+            <span>{visible.length}장 표시 · {shots[selected][0]} 선택</span>
+          </div>
+          <div className="library-filmstrip">
+            {shots.map((shot,index) => <button key={shot[0]} className={selected === index ? "active" : ""} onClick={() => setSelected(index)} style={{ backgroundPosition: shot[1], filter: `brightness(${shot[2]})` }} aria-label={`${shot[0]} 선택`} />)}
+          </div>
         </div>
-      </article>
-      <aside className="side-stack">
+      </section>
+
+      <div className="select-support-grid">
+        <section className="lesson-card step-coach">
+          <span>STEP {step + 1} / 5</span><h3>{currentStep.title}</h3><p>{currentStep.text}</p>
+          <div className="step-progress"><i style={{ width: `${seen.length / 5 * 100}%` }} /><small>{seen.length}/5 확인</small></div>
+        </section>
         <section className="lesson-card rating-panel">
-          <CardHeader tag={shots[selected][0]} title="현재 사진 평가" note="별점 3점 이상을 보정 후보로 권장합니다." />
+          <CardHeader tag={shots[selected][0]} title="별점은 품질, 플래그는 결정" note={shots[selected][3]} />
           <div className="large-preview" style={{ backgroundPosition: shots[selected][1], filter: `brightness(${shots[selected][2]})` }} />
           <div className="stars" aria-label="별점 선택">
-            {[1,2,3,4,5].map((star) => <button key={star} className={ratings[selected] >= star ? "on" : ""} onClick={() => setRatings((current) => current.map((rating,index) => index === selected ? star : rating))} aria-label={`${star}점`}>★</button>)}
+            {[1,2,3,4,5].map((star) => <button key={star} className={ratings[selected] >= star ? "on" : ""} onClick={() => { setRatings((current) => current.map((rating,index) => index === selected ? star : rating)); visitStep(3); }} aria-label={`${star}점`}>★</button>)}
           </div>
-          <button className={`flag-button ${flags[selected] ? "on" : ""}`} onClick={() => setFlags((current) => current.map((flag,index) => index === selected ? !flag : flag))}>{flags[selected] ? "✓ 선택됨" : "P · 선택 플래그"}</button>
+          <div className="flag-actions"><button className={flags[selected] === "pick" ? "pick" : ""} onClick={() => setFlag("pick")}><kbd>P</kbd> 선택</button><button className={flags[selected] === "reject" ? "reject" : ""} onClick={() => setFlag("reject")}><kbd>X</kbd> 제외</button><button onClick={() => setFlag("none")}><kbd>U</kbd> 해제</button></div>
         </section>
-        <CompletePanel completed={completed} disabled={!flags.some(Boolean)} onComplete={onComplete} title="셀렉 완료" detail={`${flags.filter(Boolean).length}장 선택 · 최고 ${Math.max(...ratings)}점`} />
-      </aside>
+        <section className="lesson-card select-rules">
+          <span>입문자 기준표</span><h3>무엇부터 볼까?</h3>
+          <ol><li><b>초점</b><small>주 피사체가 선명한가</small></li><li><b>표정·순간</b><small>의도한 감정이 담겼나</small></li><li><b>빛</b><small>복구 불가능한 날림이 있나</small></li><li><b>구도</b><small>보정·크롭으로 살릴 수 있나</small></li></ol>
+          <p>초점과 순간은 보정으로 만들기 어렵습니다. 밝기와 색은 그다음입니다.</p>
+        </section>
+        <CompletePanel completed={completed} disabled={!ready} onComplete={onComplete} title="2단계 셀렉 완료" detail={`${pickCount}장 선택 · ${ratedCount}장 평가 · ${seen.length}/5 확인`} />
+      </div>
     </div>
   );
 }

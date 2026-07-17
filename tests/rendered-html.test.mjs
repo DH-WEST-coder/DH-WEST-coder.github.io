@@ -30,7 +30,7 @@ test("여섯 기능 실습의 조작 안내를 포함한다", async () => {
   const source = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
   for (const text of [
     "실제 가져오기 창의 순서를 먼저 익힙니다",
-    "현재 사진 평가",
+    "별점은 품질, 플래그는 결정",
     "밝기보다 먼저 관계를 봅니다",
     "마스크 방식",
     "프리셋 만들기",
@@ -72,4 +72,25 @@ test("라이브러리·현상 구조와 5단계 불러오기를 포함한다", a
     "가져오기 준비",
     "카탈로그 백업과 사진 백업은 다릅니다",
   ]) assert.match(html, new RegExp(text));
+});
+
+test("라이브러리 보기와 5단계 셀렉 실습을 포함한다", async () => {
+  const response = await render();
+  const html = await response.text();
+  for (const text of [
+    "많이 찍고, 기준으로 좁힙니다",
+    "격자로 훑기",
+    "크게 확인",
+    "후보끼리 비교",
+    "평가 표시",
+    "최종 필터",
+    "격자",
+    "확대경",
+    "비교",
+    "통람",
+    "별점은 품질, 플래그는 결정",
+  ]) assert.match(html, new RegExp(text));
+  const source = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+  for (const shortcut of ["G", "E", "C", "N"]) assert.match(source, new RegExp(`\"${shortcut}\"`));
+  for (const shortcut of ["P", "X", "U"]) assert.match(source, new RegExp(`<kbd>${shortcut}</kbd>`));
 });
