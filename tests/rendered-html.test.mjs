@@ -48,3 +48,12 @@ test("실제 화면 가이드와 기기 저장 기능을 포함한다", async ()
   assert.match(source, /localStorage/);
   assert.match(source, /증상으로 바로 찾기/);
 });
+
+test("Lightroom Classic 모듈 지도를 포함한다", async () => {
+  const response = await render();
+  const html = await response.text();
+  for (const text of ["상단 탭은 작업 목적을 바꾸는 모듈입니다", "라이브러리", "현상", "지도", "책", "슬라이드 쇼", "인쇄", "웹"]) {
+    assert.match(html, new RegExp(text));
+  }
+  assert.match(html, /초보 핵심 동선/);
+});

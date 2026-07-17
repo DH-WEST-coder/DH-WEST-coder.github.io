@@ -150,14 +150,31 @@ const screenPoints = [
   { x: 88, y: 50, title: "오른쪽 패널", text: "선택한 사진의 정보와 조정 도구가 모입니다. 필요한 패널만 열어 순서대로 작업합니다." },
 ] as const;
 
+const classicModules = {
+  library: { label: "라이브러리", role: "가져오기 · 정리 · 셀렉", description: "촬영한 사진을 카탈로그에 가져오고, 격자와 확대경에서 비교하며 별점·플래그로 보정할 사진을 고릅니다.", actions: ["가져오기", "별점·플래그", "폴더·컬렉션"], priority: "입문 필수", shortcut: "⌘⌥1" },
+  develop: { label: "현상", role: "빛 · 색 · 부분 보정", description: "선택한 사진의 노출과 색을 조절하고 자르기, 마스킹, 노이즈 감소 등 실제 보정을 진행합니다.", actions: ["기본 패널", "마스킹", "전후 비교"], priority: "입문 필수", shortcut: "⌘⌥2" },
+  map: { label: "지도", role: "촬영 위치 관리", description: "GPS 위치 정보가 있는 사진을 지도에서 확인하거나 사진에 촬영 위치를 지정합니다.", actions: ["지도 검색", "위치 지정", "GPS 확인"], priority: "필요할 때", shortcut: "⌘⌥3" },
+  book: { label: "책", role: "포토북 편집", description: "여러 사진을 페이지에 배치해 포토북, PDF 또는 JPEG 레이아웃으로 구성합니다.", actions: ["페이지 구성", "사진 배치", "책 내보내기"], priority: "선택 기능", shortcut: "⌘⌥4" },
+  slideshow: { label: "슬라이드 쇼", role: "사진 발표 · 영상", description: "선택한 사진의 순서, 전환, 음악과 제목을 구성해 화면 재생용 슬라이드 쇼를 만듭니다.", actions: ["순서", "전환", "영상·PDF"], priority: "선택 기능", shortcut: "⌘⌥5" },
+  print: { label: "인쇄", role: "종이 출력 설계", description: "용지 크기와 여백, 셀 배치, 출력 선명도와 색상 관리 설정을 조정합니다.", actions: ["레이아웃", "용지·여백", "출력 설정"], priority: "인쇄할 때", shortcut: "⌘⌥6" },
+  web: { label: "웹", role: "웹 갤러리 제작", description: "선택한 사진으로 브라우저에서 볼 수 있는 갤러리를 구성하고 관련 파일을 내보냅니다.", actions: ["갤러리", "템플릿", "브라우저 미리보기"], priority: "선택 기능", shortcut: "⌘⌥7" },
+} as const;
+
 function WhyLesson({ onComplete, completed }: LessonProps) {
   const [point, setPoint] = useStoredState("lr-why-point", 0);
   const [visited, setVisited] = useStoredState<number[]>("lr-why-visited", [0]);
   const [scenario, setScenario] = useStoredState<"series" | "single" | "composite">("lr-why-scenario", "series");
   const [batch, setBatch] = useStoredState("lr-why-batch", false);
+  const [moduleKey, setModuleKey] = useStoredState<keyof typeof classicModules>("lr-why-module", "library");
+  const [moduleSeen, setModuleSeen] = useStoredState<(keyof typeof classicModules)[]>("lr-why-modules-seen", ["library"]);
+  const currentModule = classicModules[moduleKey];
   const selectPoint = (index: number) => {
     setPoint(index);
     setVisited((current) => current.includes(index) ? current : [...current, index]);
+  };
+  const selectModule = (key: keyof typeof classicModules) => {
+    setModuleKey(key);
+    setModuleSeen((current) => current.includes(key) ? current : [...current, key]);
   };
 
   return (
@@ -170,6 +187,33 @@ function WhyLesson({ onComplete, completed }: LessonProps) {
         </div>
         <div className="workflow-ribbon" aria-label="Lightroom 작업 흐름">
           {["모으기", "고르기", "다듬기", "통일하기", "내보내기"].map((item, index) => <span key={item}><b>{index + 1}</b>{item}</span>)}
+        </div>
+      </section>
+
+      <section className="lesson-card module-guide">
+        <div className="module-guide-head">
+          <CardHeader tag="화면 지도" title="상단 탭은 작업 목적을 바꾸는 모듈입니다" note="입문자는 라이브러리에서 고르고, 현상에서 보정하는 흐름부터 익히면 됩니다." />
+          <span>{moduleSeen.length}/7 확인</span>
+        </div>
+        <div className="lr-module-bar" role="tablist" aria-label="Lightroom Classic 모듈">
+          {(Object.entries(classicModules) as [keyof typeof classicModules, (typeof classicModules)[keyof typeof classicModules]][]).map(([key, item]) => (
+            <button key={key} role="tab" aria-selected={moduleKey === key} className={moduleKey === key ? "active" : ""} onClick={() => selectModule(key)}>{item.label}</button>
+          ))}
+        </div>
+        <div className="module-detail" aria-live="polite">
+          <div>
+            <span className={currentModule.priority === "입문 필수" ? "essential" : ""}>{currentModule.priority}</span>
+            <h3>{currentModule.label}</h3>
+            <b>{currentModule.role}</b>
+            <p>{currentModule.description}</p>
+          </div>
+          <ul>{currentModule.actions.map((action) => <li key={action}>{action}</li>)}</ul>
+          <div className="module-shortcut"><small>macOS 모듈 이동</small><kbd>{currentModule.shortcut}</kbd></div>
+        </div>
+        <div className="core-flow">
+          <span>초보 핵심 동선</span>
+          <b>라이브러리</b><i>고르기 →</i><b>현상</b><i>보정 →</i><b>내보내기</b>
+          <a href="https://helpx.adobe.com/kr/lightroom-classic/help/keyboard-shortcuts.html" target="_blank" rel="noreferrer">Adobe 단축키 안내 ↗</a>
         </div>
       </section>
 
@@ -223,7 +267,7 @@ function WhyLesson({ onComplete, completed }: LessonProps) {
           <div><span>일관성</span><b>같은 룩을 빠르게</b></div>
           <div><span>출력</span><b>용도별 파일 생성</b></div>
         </div>
-        <CompletePanel completed={completed} disabled={visited.length < 3 || !batch} onComplete={onComplete} title="입문 준비 완료" detail={`${visited.length}/5 위치 확인 · 일괄 보정 체험`} />
+        <CompletePanel completed={completed} disabled={visited.length < 3 || !batch || !moduleSeen.includes("library") || !moduleSeen.includes("develop")} onComplete={onComplete} title="입문 준비 완료" detail={`${visited.length}/5 위치 · ${moduleSeen.length}/7 모듈 확인`} />
       </div>
     </div>
   );
