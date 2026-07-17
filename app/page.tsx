@@ -2,7 +2,7 @@ const folderGroups = [
   {
     name: "01_위탁",
     description: "동아리 밖에서 요청받아 촬영한 사진",
-    children: ["01_학생회", "02_학생위탁", "03_축제", "04_스타디움", "05_OT", "99_기타위탁"],
+    children: ["01_동아리위탁(학생회포함)", "02_학생팀위탁(단체사진)", "03_축제", "04_스타디움", "05_OT", "99_기타위탁"],
     note: "학생 외 위탁 중 축제·스타디움·OT가 아니면 99_기타위탁에 넣습니다.",
   },
   {
@@ -39,7 +39,7 @@ const workSteps = [
   {
     number: "3",
     title: "공유용 사진 만들기",
-    text: "셀렉·보정한 원본에서 JPEG, sRGB, 장축 3000px, 품질 80–85로 새 파일을 만들어 03_EXPORT_3000에 저장합니다.",
+    text: "셀렉·보정한 원본에서 JPEG, sRGB, 장축 3000px, 품질 92로 새 파일을 만들어 03_EXPORT_3000에 저장합니다.",
   },
   {
     number: "4",
@@ -118,13 +118,17 @@ export default function Home() {
         </div>
 
         <div className="event-example">
-          <p><b>예시 위치</b></p>
-          <code>2026 / 01_1학기 / 01_위탁 / 03_축제 / 05-18_봄축제</code>
-          <div>
-            <span><b>01_ORIGINAL</b><small>촬영 원본 전체</small></span>
-            <span><b>02_CATALOG</b><small>Lightroom 카탈로그·XMP</small></span>
-            <span><b>03_EXPORT_3000</b><small>Google 포토 공유본</small></span>
-            <span><b>README.txt</b><small>촬영자·셀렉자·공유 링크</small></span>
+          <p><b>완성된 행사 폴더 예시</b></p>
+          <div className="full-tree" aria-label="완성된 행사 폴더 구조">
+            <p>2026</p>
+            <p className="e1">└─ 01_1학기</p>
+            <p className="e2">└─ 01_위탁</p>
+            <p className="e3">└─ 03_축제</p>
+            <p className="e4">└─ <b>05-18_봄축제</b></p>
+            <p className="e5">├─ <b>01_ORIGINAL</b> <small>촬영 원본 전체</small></p>
+            <p className="e5">├─ <b>02_CATALOG</b> <small>Lightroom 카탈로그·XMP</small></p>
+            <p className="e5">├─ <b>03_EXPORT_3000</b> <small>Google 포토 공유본</small></p>
+            <p className="e5">└─ <b>README.txt</b> <small>촬영자·셀렉자·공유 링크</small></p>
           </div>
         </div>
       </section>
@@ -159,7 +163,7 @@ export default function Home() {
           <div><dt>파일 형식</dt><dd>JPEG</dd></div>
           <div><dt>색상 공간</dt><dd>sRGB</dd></div>
           <div><dt>크기</dt><dd>장축 3000px</dd></div>
-          <div><dt>품질</dt><dd>80–85</dd></div>
+          <div><dt>품질</dt><dd>92</dd></div>
           <div><dt>저장 위치</dt><dd>03_EXPORT_3000</dd></div>
           <div><dt>파일 이름</dt><dd>YYYYMMDD_행사명_0001.jpg</dd></div>
         </dl>

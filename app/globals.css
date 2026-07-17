@@ -64,11 +64,14 @@ section { padding: 80px 0; border-bottom: 1px solid var(--line); }
 .rule-box ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .event-example { background: var(--soft); }
 .event-example > p { margin: 0 0 10px; font-size: 13px; }
-.event-example > code { display: block; overflow-x: auto; color: var(--point); font-size: 14px; font-weight: 700; white-space: nowrap; }
-.event-example > div { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.event-example span { padding: 14px; display: flex; justify-content: space-between; gap: 10px; border: 1px solid var(--line); background: #fff; }
-.event-example span b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-.event-example span small { color: var(--muted); font-size: 11px; text-align: right; }
+.full-tree { margin-top: 18px; padding: 22px; overflow-x: auto; border: 1px solid var(--line); background: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.full-tree p { min-width: 580px; margin: 0; padding: 6px 0; font-size: 13px; }
+.full-tree .e1 { padding-left: 24px; }
+.full-tree .e2 { padding-left: 48px; }
+.full-tree .e3 { padding-left: 72px; }
+.full-tree .e4 { padding-left: 96px; color: var(--point); }
+.full-tree .e5 { padding-left: 120px; }
+.full-tree small { margin-left: 14px; color: var(--muted); font-family: Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif; }
 
 .work-list { margin: 0; padding: 0; border-top: 2px solid var(--ink); list-style: none; }
 .work-list li { padding: 28px 0; display: grid; grid-template-columns: 50px 1fr; gap: 20px; border-bottom: 1px solid var(--line); }
@@ -100,8 +103,7 @@ footer { padding: 35px 0 60px; color: var(--muted); font-size: 12px; line-height
   .group-list article { grid-template-columns: 1fr; gap: 16px; }
   .group-list article > small { grid-column: 1; }
   .rule-box code { font-size: 22px; }
-  .event-example > div, .settings { grid-template-columns: 1fr; }
-  .event-example span, .settings div { border-right: 0; }
+  .settings { grid-template-columns: 1fr; }
   .settings div { padding-left: 0; padding-right: 0; }
   .important { grid-template-columns: 1fr; gap: 8px; }
 }

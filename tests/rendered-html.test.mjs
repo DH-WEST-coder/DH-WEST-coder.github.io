@@ -30,6 +30,7 @@ test("3단계 프로세스와 핵심 안전 원칙을 포함한다", async () =>
     "Google 포토에 공유",
     "NAS에 백업",
     "장축 3000px",
+    "품질 92",
     "원본에서 공유용 JPEG를 새로 만든다",
     "원본 전체를 보관",
   ]) assert.match(html, new RegExp(text));
@@ -40,6 +41,8 @@ test("운영 체크리스트와 폴더 규칙을 포함한다", async () => {
   const html = await response.text();
   for (const text of [
     "01_위탁",
+    "01_동아리위탁\\(학생회포함\\)",
+    "02_학생팀위탁\\(단체사진\\)",
     "99_기타위탁",
     "02_내부활동",
     "렛미인감",
