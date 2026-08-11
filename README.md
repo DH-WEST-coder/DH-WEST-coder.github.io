@@ -1,53 +1,63 @@
-# PHOTO ARCHIVE
+# 은하수 촬영·후처리 가이드
 
-동아리 사진을 안전하게 셀렉·공유·백업하기 위한 한 페이지 운영 가이드입니다.
+카메라와 고정 삼각대로 시작하는 한국어 오프라인 은하수 촬영·스택·후처리 자료입니다.
 
-## 핵심 프로세스
+## 수정 위치
 
-1. 동아리방 컴퓨터에서 촬영 원본 전체를 불러오고 셀렉
-2. 셀렉·보정된 원본에서 장축 3000px JPEG 공유본 생성 후 Google 포토 배포
-3. 촬영 원본 전체와 셀렉 정보·카탈로그를 NAS에 백업하고 검증
+- 본문·스타일: `docs/index.html`
+- 게시글 기반 로컬 이미지: `docs/assets/milkyway/`
+- 외부 설명 이미지와 라이선스: `docs/assets/external/`
+- macOS 실행기: `src/main.py`
 
-## 실행 및 검증
+이미지는 HTML의 `assets/milkyway/...` 상대 경로를 사용합니다. 새 이미지를 추가할 때는 설명이 있는 `alt` 속성과 출처 캡션을 함께 넣습니다.
+
+계산실과 검색·이미지 확대·전후 비교는 `docs/index.html` 맨 아래의 인라인 JavaScript에 있습니다. 외부 API나 CDN을 사용하지 않아 인터넷 없이 작동합니다. 계산식과 입력 UI를 수정할 때는 `tests/test_milkyway.py`도 함께 확인합니다.
+
+## 문서 편집 구조
+
+- CSS 색·본문 폭·모서리 값: `<style>` 최상단의 `:root` 변수
+- 촬영 이론과 계획: `PART 1`~`PART 5` 주석 사이
+- 프로그램별 후처리: `PART 6`~`PART 10` 주석 사이
+- 문제 해결·용어·현장 요약: `PART 11`~`PART 13` 주석 사이
+- 정밀 NPF: `npfExact`, RN20: `rnMinimum`, 촬영량: `goodFrames` 계산식
+
+새 설명은 가능하면 `왜 필요한가 → 입력 → 단계 → 정상 결과 → 실패 신호 → 다음 파일` 순서를 유지합니다. 프로그램 화면이 바뀌면 문서 개정일과 해당 단계 캡션도 함께 갱신합니다.
+
+## 실행·검증
 
 ```bash
-npm install
-npm run dev
-npm test
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests
+open docs/index.html
 ```
 
-## 운영 원칙
+검증 항목은 필수 장·프로그램 명칭, 정밀 NPF/RN20/촬영량 계산기, 오프라인 이미지, 대체 텍스트, 내부 링크, 중복 ID, 번들 실행기입니다.
 
-- Google 포토 공유본과 장기 보관 원본의 역할을 구분합니다.
-- 원본은 덮어쓰지 않고 공유용 파일을 별도로 생성합니다.
-- 가능하면 셀렉되지 않은 사진을 포함한 촬영 원본 전체를 NAS에 백업합니다.
-- 비셀렉 원본을 삭제해야 한다면 보존 기간과 승인자를 먼저 정합니다.
+## 이미지 다시 받기
 
-## 폴더 체계
+사용자가 제공한 원문 게시글에서 본문 이미지를 다시 받습니다. 기존 파일은 건너뜁니다.
 
-```text
-PHOTO_ARCHIVE/
-└── 2026/
-    ├── 01_1학기/
-    │   ├── 01_위탁/
-    │   │   ├── 01_동아리위탁(학생회포함)/
-    │   │   ├── 02_학생팀위탁(단체사진)/
-    │   │   ├── 03_축제/
-    │   │   ├── 04_스타디움/
-    │   │   ├── 05_OT/
-    │   │   └── 99_기타위탁/
-    │   ├── 02_내부활동/
-    │   │   ├── 01_렛미인감/
-    │   │   ├── 02_스리부룩북/
-    │   │   ├── 03_품평회_컨테스트/
-    │   │   └── 04_증명사진/
-    │   ├── 03_출사/
-    │   └── 04_기타/
-    └── 02_2학기/
-        └── (같은 분류 반복)
+```bash
+./scripts/fetch_source_images.sh
 ```
 
-- 행사 폴더: `MM-DD_행사명`
-- 공유 파일: `YYYYMMDD_행사명_0001.jpg`
-- 공유 설정: `JPEG / sRGB / 품질 92 / 장축 3000px`
-- 공백 대신 `_`를 사용하고, 촬영자·셀렉자·공유 링크는 행사 폴더의 `README.txt`에 기록합니다.
+## macOS 앱 빌드
+
+```bash
+source .venv/bin/activate
+MILKY_PYI_CONFIG="$PWD/.pyinstaller"
+PYINSTALLER_CONFIG_DIR="$MILKY_PYI_CONFIG" python -m PyInstaller --noconfirm --clean --windowed \
+  --name "MilkyWayGuide" \
+  --osx-bundle-identifier "com.dhwest.milkywayguide" \
+  --specpath "$MILKY_PYI_CONFIG" \
+  --workpath "$MILKY_PYI_CONFIG/build" \
+  --add-data "$PWD/docs/index.html:docs" \
+  --add-data "$PWD/docs/assets:docs/assets" \
+  src/main.py
+open -n dist/MilkyWayGuide.app
+```
+
+`dist/MilkyWayGuide.app`은 번들에 포함된 HTML을 기본 브라우저에서 엽니다. RAW 원본과 중간 TIFF는 가이드의 권장 폴더에 별도 보관하고 덮어쓰지 않습니다.

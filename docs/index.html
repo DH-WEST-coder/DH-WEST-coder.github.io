@@ -3,73 +3,1185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="동아리 사진의 폴더 구조, 셀렉, 공유용 내보내기와 NAS 백업 순서">
-  <title>동아리 사진 정리 방법</title>
+  <meta name="description" content="카메라와 고정 삼각대만으로 은하수 촬영 계획부터 스택, 보정, 최종 출력까지 완주하는 한국어 오프라인 가이드">
+  <title>은하수 촬영부터 완성까지 — 올인원 가이드</title>
   <style>
-    :root{--ink:#222;--muted:#666;--line:#ddd;--soft:#f6f6f3;--point:#276749}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all}
-    main{width:min(920px,calc(100% - 40px));margin:auto}header{min-height:68px;display:flex;align-items:center;border-bottom:1px solid var(--line)}header b{font-size:15px}
-    .intro{padding:52px 0;border-bottom:1px solid var(--line)}.intro p{margin:0;color:var(--muted);line-height:1.7}.intro strong{display:block;margin:14px 0;color:var(--point);font-size:clamp(26px,5vw,43px);letter-spacing:-.04em}
-    section{padding:68px 0;border-bottom:1px solid var(--line)}.title{margin-bottom:30px;display:grid;grid-template-columns:42px 1fr;gap:14px}.title>span{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--point);font-size:12px;font-weight:800}
-    h1{margin:0;font-size:30px;letter-spacing:-.04em}.title p{margin:7px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
-    .tree,.example{padding:24px;border:1px solid var(--line);background:var(--soft);overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.tree p,.example p{min-width:600px;margin:0;padding:6px 0;font-size:13px}.d1{padding-left:24px!important}.d2{padding-left:48px!important}.d3{padding-left:72px!important}.d4{padding-left:96px!important}.d5{padding-left:120px!important}.tree small,.example small{margin-left:12px;color:var(--muted);font-family:system-ui,sans-serif}
-    .groups{margin-top:20px;border-top:2px solid var(--ink)}article{padding:24px 0;display:grid;grid-template-columns:200px 1fr;gap:16px 30px;border-bottom:1px solid var(--line)}article h2{margin:0;font-size:20px}article>div>p,article>small{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.6}article ul{margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;list-style:none}article li{padding:8px 10px;background:var(--soft);font:12px ui-monospace,SFMono-Regular,Menlo,monospace}article>small{grid-column:2}
-    .rule{margin-top:28px;padding:24px;border:1px solid var(--line)}.rule h2{margin:0 0 12px;font-size:18px}.rule code{color:var(--point);font-size:25px;font-weight:800}.rule ul{margin:16px 0 0;padding-left:20px;color:var(--muted);font-size:13px;line-height:1.8}.example{margin-top:16px;background:#fff}.example>strong{display:block;margin-bottom:12px;font-family:system-ui,sans-serif}
-    ol{margin:0;padding:0;border-top:2px solid var(--ink);list-style:none}ol li{padding:24px 0;display:grid;grid-template-columns:42px 1fr;gap:16px;border-bottom:1px solid var(--line)}ol li>span{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:50%;font-size:12px;font-weight:800}ol h2{margin:2px 0 7px;font-size:18px}ol p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
-    dl{margin:0;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}dl div{padding:19px 15px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}dt{color:var(--muted);font-size:13px}dd{margin:0;font-size:14px;font-weight:800;text-align:right}
-    .important{margin-top:24px;padding:20px;border-left:4px solid var(--point);background:var(--soft);font-size:14px;line-height:1.7}.important b{margin-right:14px;color:var(--point)}footer{padding:30px 0 50px;color:var(--muted);font-size:12px;line-height:1.6}
-    @media(max-width:620px){main{width:calc(100% - 28px)}section{padding:54px 0}.title{grid-template-columns:36px 1fr}.title>span{width:32px;height:32px}h1{font-size:26px}article{grid-template-columns:1fr}article>small{grid-column:1}dl{grid-template-columns:1fr}}
+    /* =========================================================
+       빠른 디자인 수정: 아래 변수만 바꾸면 문서 전체에 적용됩니다.
+       ========================================================= */
+    :root {
+      --bg: #f4f1ea;
+      --paper: #fffdf9;
+      --paper-soft: #f8f5ef;
+      --ink: #202523;
+      --muted: #59635f;
+      --line: #dcd8cf;
+      --accent: #176b5b;
+      --accent-strong: #0e5144;
+      --accent-soft: #e6f2ee;
+      --blue: #315f8b;
+      --blue-soft: #eaf1f7;
+      --warm: #9b5e22;
+      --warm-soft: #fff2df;
+      --danger: #9a3f37;
+      --danger-soft: #fff0ed;
+      --shadow: 0 14px 36px rgba(44, 48, 44, .08);
+      --radius: 18px;
+      --reading: 780px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.82;
+      letter-spacing: -.012em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent-strong); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--warm); }
+    img { display: block; max-width: 100%; height: auto; }
+    button, input, select { font: inherit; }
+    code {
+      padding: .12em .38em;
+      border: 1px solid #d9e3df;
+      border-radius: 5px;
+      background: #edf4f1;
+      color: #174b41;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .9em;
+    }
+    :focus-visible { outline: 3px solid #f0b15f; outline-offset: 3px; }
+
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .reading { max-width: var(--reading); }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; top: 12px; z-index: 30; padding: 10px 14px; background: #fff; }
+
+    /* 상단 소개 */
+    .masthead { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .brandbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; color: var(--accent); letter-spacing: .04em; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
+    .edition { color: var(--muted); font-size: 13px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 50px; align-items: center; padding: 68px 0 62px; }
+    .eyebrow { margin: 0 0 12px; color: var(--warm); font-size: 13px; font-weight: 900; letter-spacing: .12em; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(42px, 6.5vw, 76px); line-height: 1.08; letter-spacing: -.065em; }
+    .hero-copy { max-width: 720px; margin: 25px 0 0; color: var(--muted); font-size: 20px; line-height: 1.72; }
+    .hero-copy strong { color: var(--ink); }
+    .hero-card { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-soft); box-shadow: var(--shadow); }
+    .hero-card .tag { color: var(--accent); font-size: 13px; font-weight: 900; }
+    .hero-card h2 { margin: 7px 0 12px; font-size: 24px; line-height: 1.35; letter-spacing: -.035em; }
+    .hero-card ul { margin: 0; padding-left: 21px; color: var(--muted); font-size: 15px; }
+
+    /* 전체 흐름 및 목차 */
+    .route { padding: 26px 0 30px; background: #1d4e45; color: #fff; }
+    .route-title { margin: 0 0 16px; font-size: 14px; opacity: .78; }
+    .route ol { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: route; }
+    .route li { position: relative; min-height: 72px; padding: 12px 10px; border: 1px solid #ffffff38; border-radius: 10px; background: #ffffff0d; font-size: 13px; font-weight: 750; line-height: 1.35; counter-increment: route; }
+    .route li::before { content: counter(route, decimal-leading-zero); display: block; margin-bottom: 8px; color: #bfe3d9; font-size: 11px; }
+    .toc { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(255, 253, 249, .96); backdrop-filter: blur(12px); }
+    .toc nav { display: flex; gap: 22px; overflow-x: auto; padding: 13px 0; white-space: nowrap; scrollbar-width: thin; }
+    .toc a { color: var(--muted); font-size: 14px; font-weight: 800; text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    .utility { padding: 18px 0; border-bottom: 1px solid var(--line); background: var(--paper-soft); }
+    .utility-inner { display: grid; grid-template-columns: minmax(240px, 1fr) auto; gap: 12px; align-items: center; }
+    .search-box { display: flex; gap: 8px; }
+    .search-box input { width: 100%; padding: 11px 14px; border: 1px solid #bcc8c3; border-radius: 10px; background: #fff; color: var(--ink); }
+    .search-box button, .soft-button { padding: 10px 14px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--accent-strong); cursor: pointer; font-weight: 850; white-space: nowrap; }
+    .search-status { margin: 0; color: var(--muted); font-size: 13px; }
+    mark { padding: 0 .1em; border-radius: 3px; background: #ffe59a; color: inherit; }
+
+    /* 본문 공통 */
+    main { padding-bottom: 80px; }
+    .part { padding: 82px 0; border-bottom: 1px solid var(--line); }
+    .part-head { max-width: 860px; margin-bottom: 42px; }
+    .part-no { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-size: 13px; font-weight: 900; letter-spacing: .09em; }
+    .part-no span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; letter-spacing: 0; }
+    .part h2 { margin: 14px 0 13px; font-size: clamp(34px, 5vw, 54px); line-height: 1.16; letter-spacing: -.052em; }
+    .lead { margin: 0; color: var(--muted); font-size: 19px; line-height: 1.75; }
+    .section { margin-top: 62px; }
+    .section h3 { margin: 0 0 14px; font-size: 29px; line-height: 1.35; letter-spacing: -.04em; }
+    .section h4 { margin: 0 0 8px; font-size: 19px; line-height: 1.45; letter-spacing: -.025em; }
+    .section > p { max-width: var(--reading); margin: 0 0 21px; color: #424a47; }
+    .kicker { margin: 0 0 8px; color: var(--warm); font-size: 12px; font-weight: 900; letter-spacing: .1em; }
+    .grid { display: grid; gap: 18px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { padding: 24px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); box-shadow: 0 4px 16px rgba(40, 47, 43, .035); }
+    .card p, .card li { color: var(--muted); font-size: 15px; }
+    .card p { margin: 0; }
+    .card ul, .card ol { margin: 10px 0 0; padding-left: 21px; }
+    .card strong { color: var(--ink); }
+    .badge { display: inline-flex; align-items: center; margin: 0 6px 8px 0; padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; letter-spacing: .02em; }
+    .badge.required { background: #ddefe9; color: #125446; }
+    .badge.recommended { background: #e7eef8; color: #28557d; }
+    .badge.optional { background: #f2eee6; color: #6c5b42; }
+    .badge.caution { background: #fae4df; color: #8b3932; }
+    .badge.version { background: #ece9f8; color: #514387; }
+    .lesson { max-width: 940px; margin: 24px 0; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    .lesson-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 17px; }
+    .lesson-grid > div { padding: 15px; border-radius: 11px; background: var(--paper-soft); }
+    .lesson-grid b { display: block; margin-bottom: 4px; color: var(--accent-strong); font-size: 13px; }
+    .lesson-grid p { margin: 0; color: var(--muted); font-size: 14px; }
+    .checkpoint { max-width: 900px; margin: 22px 0; padding: 18px 20px; border: 1px dashed #89aa9f; border-radius: 12px; background: #f2f8f5; }
+    .checkpoint strong { color: var(--accent-strong); }
+    .checkpoint ul { margin: 8px 0 0; padding-left: 21px; color: var(--muted); font-size: 14px; }
+    .number { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-bottom: 14px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-strong); font-size: 13px; font-weight: 900; }
+    .callout { max-width: 900px; margin: 25px 0; padding: 20px 22px; border-left: 4px solid var(--blue); border-radius: 0 12px 12px 0; background: var(--blue-soft); }
+    .callout p { margin: 0; color: #2c4d69; }
+    .callout.tip { border-color: var(--accent); background: var(--accent-soft); }
+    .callout.tip p { color: #244d45; }
+    .callout.warn { border-color: var(--danger); background: var(--danger-soft); }
+    .callout.warn p { color: #743d37; }
+    .callout strong { color: inherit; }
+    .plain-list { max-width: var(--reading); margin: 14px 0; padding-left: 23px; }
+    .plain-list li { margin: 8px 0; }
+
+    /* 설정표, 체크리스트, 단계 */
+    .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--accent); }
+    .checklist div { padding: 15px 12px; border-bottom: 1px solid var(--line); color: #414946; font-size: 15px; }
+    .checklist div::before { content: "□"; margin-right: 10px; color: var(--accent); font-size: 18px; }
+    .settings { display: grid; grid-template-columns: 170px 1fr; max-width: 920px; margin: 0; border-top: 2px solid var(--accent); }
+    .settings dt, .settings dd { margin: 0; padding: 16px 14px; border-bottom: 1px solid var(--line); }
+    .settings dt { color: var(--accent-strong); font-size: 14px; font-weight: 900; }
+    .settings dd { color: #414946; }
+    .steps { max-width: 850px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { position: relative; min-height: 70px; padding: 0 0 30px 58px; counter-increment: step; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 900; }
+    .steps li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 44px; bottom: 7px; border-left: 1px solid #b7c7c2; }
+    .steps h4 { margin: 0 0 6px; font-size: 18px; }
+    .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+    .steps .result { display: block; margin-top: 7px; color: var(--accent-strong); font-weight: 800; }
+
+    /* 이미지 */
+    .media { margin: 28px 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .media img { width: 100%; max-height: 760px; object-fit: contain; background: #ecebe7; }
+    .media figcaption { padding: 15px 18px 17px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .media figcaption b { color: var(--ink); }
+    .media.compact { max-width: 820px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .gallery .media { margin: 0; }
+
+    /* 표 */
+    .table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px; }
+    th, td { padding: 15px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #edf4f1; color: var(--accent-strong); font-size: 13px; }
+    td { color: var(--muted); }
+    td:first-child { color: var(--ink); font-weight: 850; }
+    tr:last-child td { border-bottom: 0; }
+
+    /* 계산기 */
+    .calculator { margin-top: 25px; padding: 30px; border: 1px solid #b9d2cb; border-radius: 20px; background: var(--paper); box-shadow: var(--shadow); }
+    .calc-head { display: flex; justify-content: space-between; gap: 25px; align-items: start; margin-bottom: 24px; }
+    .calc-head h3 { margin: 0 0 6px; }
+    .calc-head p { max-width: 670px; margin: 0; color: var(--muted); font-size: 15px; }
+    .formula { flex: 0 0 auto; padding: 9px 12px; border-radius: 8px; background: var(--paper-soft); color: var(--muted); font: 13px ui-monospace, monospace; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .preset { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 800; }
+    .preset:hover { border-color: var(--accent); color: var(--accent); }
+    .fields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
+    .field label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 850; }
+    .field input, .field select { width: 100%; padding: 11px 12px; border: 1px solid #c9ccc7; border-radius: 9px; background: #fff; color: var(--ink); }
+    .calc-action { display: flex; gap: 10px; align-items: center; margin-top: 18px; }
+    .calc-action button { padding: 11px 19px; border: 0; border-radius: 9px; background: var(--accent); color: #fff; cursor: pointer; font-weight: 900; }
+    .calc-action button:hover { background: var(--accent-strong); }
+    .calc-error { color: var(--danger); font-size: 14px; }
+    .results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    .result-box { padding: 17px; border-radius: 12px; background: var(--accent-soft); }
+    .result-box small { display: block; color: var(--muted); font-size: 12px; font-weight: 800; }
+    .result-box strong { display: block; margin-top: 4px; color: var(--accent-strong); font-size: 25px; line-height: 1.2; }
+    .result-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+    .calc-section { margin-top: 30px; padding-top: 25px; border-top: 1px solid var(--line); }
+    .calc-section h4 { margin: 0 0 5px; font-size: 20px; }
+    .calc-section > p { margin: 0 0 17px; color: var(--muted); font-size: 14px; }
+    .decision { margin-top: 17px; padding: 18px; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--accent-soft); color: #244d45; }
+    .decision strong { display: block; margin-bottom: 5px; }
+    .path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .path-card { padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); }
+    .path-card h4 { margin: 6px 0 8px; }
+    .path-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* 이미지 확대 및 전후 비교 */
+    .media img { cursor: zoom-in; }
+    .comparison { position: relative; max-width: 920px; aspect-ratio: 16 / 10; margin: 28px 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #ddd; --split: 50%; }
+    .comparison img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #e8e7e3; }
+    .comparison .after { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+    .comparison input { position: absolute; z-index: 3; left: 5%; right: 5%; bottom: 16px; width: 90%; }
+    .comparison-label { position: absolute; z-index: 2; top: 12px; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,.9); color: #222; font-size: 12px; font-weight: 900; }
+    .comparison-label.before { right: 12px; }
+    .comparison-label.after { left: 12px; }
+    dialog.lightbox { width: min(1100px, 94vw); max-height: 92vh; padding: 0; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 24px 80px rgba(0,0,0,.3); }
+    dialog.lightbox::backdrop { background: rgba(29,35,32,.72); }
+    .lightbox img { width: 100%; max-height: 78vh; object-fit: contain; background: #ecebe7; }
+    .lightbox-bar { display: flex; justify-content: space-between; gap: 16px; padding: 13px 16px; color: var(--muted); font-size: 13px; }
+    .lightbox-bar button { border: 0; background: transparent; color: var(--accent-strong); cursor: pointer; font-weight: 900; }
+    .glossary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .glossary div { padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .glossary dt { color: var(--accent-strong); font-weight: 900; }
+    .glossary dd { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* 접이식 심화 */
+    details { max-width: 920px; margin: 17px 0; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
+    summary { padding: 17px 19px; cursor: pointer; color: var(--accent-strong); font-weight: 900; }
+    details > div { padding: 0 19px 19px; color: var(--muted); font-size: 15px; }
+    details p:last-child { margin-bottom: 0; }
+
+    /* 빠른 레시피 */
+    .recipe { display: grid; grid-template-columns: 210px 1fr; gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    .recipe dt, .recipe dd { margin: 0; padding: 17px 18px; border-bottom: 1px solid var(--line); }
+    .recipe dt { background: var(--paper-soft); color: var(--accent-strong); font-weight: 900; }
+    .recipe dd { color: var(--muted); }
+    .recipe dt:last-of-type, .recipe dd:last-of-type { border-bottom: 0; }
+    .source { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .source ul { padding-left: 22px; }
+    footer { padding: 36px 0 58px; color: var(--muted); font-size: 13px; }
+    .print-only { display: none; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 50px 0; }
+      .route ol { grid-template-columns: repeat(3, 1fr); }
+      .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid.three { grid-template-columns: 1fr; }
+      .path-grid, .glossary { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 650px) {
+      body { font-size: 16px; line-height: 1.76; }
+      .wrap { width: min(100% - 28px, 1180px); }
+      .edition { display: none; }
+      h1 { font-size: 42px; }
+      .hero-copy { font-size: 18px; }
+      .route ol { grid-template-columns: repeat(2, 1fr); }
+      .part { padding: 60px 0; }
+      .part h2 { font-size: 36px; }
+      .section { margin-top: 46px; }
+      .section h3 { font-size: 25px; }
+      .grid.two, .gallery, .checklist { grid-template-columns: 1fr; }
+      .utility-inner, .lesson-grid, .path-grid, .glossary { grid-template-columns: 1fr; }
+      .settings, .recipe { grid-template-columns: 1fr; }
+      .settings dt, .recipe dt { border-bottom: 0; padding-bottom: 4px; }
+      .settings dd, .recipe dd { padding-top: 5px; }
+      .calculator { padding: 21px 17px; }
+      .calc-head { display: block; }
+      .formula { display: inline-block; margin-top: 12px; }
+      .fields, .results { grid-template-columns: 1fr 1fr; }
+      .media img { max-height: 520px; }
+    }
+    @media (max-width: 390px) {
+      .fields, .results { grid-template-columns: 1fr; }
+      .route ol { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      body { background: #fff; color: #111; font-size: 10.5pt; }
+      .toc, .utility, .calc-action, .preset-row, .hero-card, dialog { display: none; }
+      .wrap { width: 100%; }
+      .hero { display: block; padding: 20px 0; }
+      .route { color: #111; background: #fff; border-block: 1px solid #999; }
+      .route li { min-height: auto; border-color: #aaa; }
+      .route li::before { color: #555; }
+      .part { padding: 28px 0; }
+      .part h2 { font-size: 26pt; }
+      .card, .media, details, .table-wrap, .calculator, .recipe { background: #fff; box-shadow: none; border-color: #aaa; break-inside: avoid; }
+      .lead, .card p, .card li, td, .steps p, details > div, .source, footer { color: #333; }
+      .print-only { display: block; }
+      a { color: #111; }
+    }
   </style>
 </head>
 <body>
-<main>
-  <header><b>동아리 사진 정리 방법</b></header>
-  <div class="intro">
-    <p>사진은 아래 순서대로 정리합니다.</p>
-    <strong>연도 → 학기 → 활동 분류 → 행사명</strong>
-    <p>누가 작업해도 같은 위치에서 사진을 찾을 수 있도록 폴더 이름과 순서를 바꾸지 않습니다.</p>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="masthead">
+    <div class="wrap brandbar">
+      <div class="brand"><span class="brand-mark">MW</span> MILKY WAY FIELD GUIDE</div>
+      <div class="edition">고정 삼각대 · 한국 촬영 환경 · 오프라인 · 개정 2026-08</div>
+    </div>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">이론에서 최종 결과까지 한 번에</p>
+        <h1>은하수 촬영부터 완성까지</h1>
+        <p class="hero-copy">어디로 가야 하는지, 몇 초로 찍어야 하는지, 왜 여러 장을 쌓는지, 각 프로그램에서 무엇을 눌러야 하는지까지 설명합니다. <strong>처음 읽는 사람도 촬영 한 번을 끝까지 완주하는 것</strong>이 이 문서의 목표입니다.</p>
+      </div>
+      <aside class="hero-card" aria-label="첫 촬영 빠른 설정">
+        <span class="tag">첫 촬영 빠른 설정</span>
+        <h2>24MP · 환산 24mm 기준</h2>
+        <ul>
+          <li>RAW · M 모드 · MF · 손떨림 보정 끄기</li>
+          <li>f/1.8~2.8 · 8초 전후 · ISO 1600부터</li>
+          <li>히스토그램 봉우리 왼쪽 1/4~1/3</li>
+          <li>2초 간격으로 120장 이상, 총 15분 이상</li>
+          <li>촬영 후 Dark 20장, 가능하면 Flat 20장</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <section class="route" aria-label="전체 작업 흐름">
+    <div class="wrap">
+      <p class="route-title">전체 작업 흐름 — 왼쪽부터 순서대로 진행하세요.</p>
+      <ol>
+        <li>장소 탐색</li><li>날짜·구도</li><li>NPF 계산</li><li>연속 촬영</li><li>보정 프레임</li><li>정렬·스택</li><li>배경·노이즈</li><li>스트레치</li><li>최종 출력</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 오프라인 검색 도구: 외부 서버나 검색 엔진을 사용하지 않습니다. -->
+  <section class="utility" aria-label="문서 검색">
+    <div class="wrap utility-inner">
+      <div class="search-box">
+        <input id="guide-search" type="search" placeholder="예: NPF, 플랫, 보라색 하늘, Sequator" aria-label="가이드 내용 검색">
+        <button id="search-button" type="button">찾기</button>
+        <button id="search-clear" type="button">지우기</button>
+      </div>
+      <p class="search-status" id="search-status" aria-live="polite">본문 전체를 인터넷 없이 검색합니다.</p>
+    </div>
+  </section>
+
+  <div class="toc">
+    <div class="wrap">
+      <nav aria-label="문서 목차">
+        <a href="#theory">핵심 이론</a><a href="#plan">장소·날짜</a><a href="#shoot">촬영</a><a href="#npf">노출 계산실</a><a href="#frames">보정 프레임</a><a href="#workflow">OS별 흐름</a><a href="#sequator">Sequator</a><a href="#siril">Siril</a><a href="#graxpert">GraXpert·StarNet</a><a href="#finish">Adobe 마무리</a><a href="#trouble">문제 해결</a><a href="#glossary">용어사전</a><a href="#field-card">현장 요약</a>
+      </nav>
+    </div>
   </div>
 
-  <section>
-    <div class="title"><span>01</span><div><h1>폴더 구조</h1><p>연도와 학기를 선택하고 4개 분류 중 하나에 넣습니다.</p></div></div>
-    <div class="tree">
-      <p><b>PHOTO_ARCHIVE</b></p>
-      <p class="d1">└─ <b>2026</b></p>
-      <p class="d2">├─ <b>01_1학기</b></p>
-      <p class="d3">├─ 01_위탁</p><p class="d3">├─ 02_내부활동</p><p class="d3">├─ 03_출사</p><p class="d3">└─ 04_기타</p>
-      <p class="d2">└─ <b>02_2학기</b> <small>같은 4개 폴더 사용</small></p>
-    </div>
-    <div class="groups">
-      <article><div><h2>01_위탁</h2><p>동아리 밖에서 요청받은 촬영</p></div><ul><li>01_동아리위탁(학생회포함)</li><li>02_학생팀위탁(단체사진)</li><li>03_축제</li><li>04_스타디움</li><li>05_OT</li><li>99_기타위탁</li></ul><small>학생 외 위탁 중 축제·스타디움·OT가 아니면 기타위탁에 넣습니다.</small></article>
-      <article><div><h2>02_내부활동</h2><p>동아리에서 직접 운영한 활동</p></div><ul><li>01_렛미인감</li><li>02_스리부룩북</li><li>03_품평회_컨테스트</li><li>04_증명사진</li></ul><small>매년 같은 이름과 번호를 유지합니다.</small></article>
-      <article><div><h2>03_출사</h2><p>정기·번개·합동 출사</p></div><small>행사명에 날짜와 장소를 적습니다.</small></article>
-      <article><div><h2>04_기타</h2><p>나머지 내부 기록</p></div><small>위탁·내부활동·출사 어디에도 해당하지 않을 때만 사용합니다.</small></article>
-    </div>
-    <div class="rule"><h2>행사 폴더 이름</h2><code>MM-DD_행사명</code><ul><li>촬영 시작 날짜를 사용합니다.</li><li>띄어쓰기 대신 밑줄(_)을 사용합니다.</li><li>연도와 학기는 상위 폴더에 있으므로 다시 적지 않습니다.</li></ul></div>
-    <div class="example">
-      <strong>완성된 행사 폴더 예시</strong>
-      <p>2026</p><p class="d1">└─ 01_1학기</p><p class="d2">└─ 01_위탁</p><p class="d3">└─ 03_축제</p><p class="d4">└─ <b>05-18_봄축제</b></p>
-      <p class="d5">├─ <b>01_ORIGINAL</b> <small>촬영 원본 전체</small></p><p class="d5">├─ <b>02_CATALOG</b> <small>Lightroom 카탈로그·XMP</small></p><p class="d5">├─ <b>03_EXPORT_3000</b> <small>Google 포토 공유본</small></p><p class="d5">└─ <b>README.txt</b> <small>촬영자·셀렉자·공유 링크</small></p>
-    </div>
-  </section>
+  <main id="main" class="wrap">
+    <!-- =========================================================
+         PART 1. 핵심 이론
+         ========================================================= -->
+    <section class="part" id="theory">
+      <div class="part-head">
+        <div class="part-no"><span>01</span> 먼저 이해하기</div>
+        <h2>은하수 사진은 빛을 모으는 작업이다</h2>
+        <p class="lead">카메라가 어둠을 밝게 바꾸는 것이 아닙니다. 별과 은하수에서 실제로 들어온 희미한 빛을 가능한 많이 기록하고, 여러 장의 공통 신호는 살리고 무작위 노이즈는 평균내는 과정입니다.</p>
+      </div>
 
-  <section>
-    <div class="title"><span>02</span><div><h1>실제 작업 순서</h1><p>촬영이 끝날 때마다 차례대로 진행합니다.</p></div></div>
-    <ol>
-      <li><span>1</span><div><h2>컴퓨터로 원본 복사</h2><p>메모리카드 사진을 행사 폴더의 01_ORIGINAL에 복사하고 파일 개수와 열림 여부를 확인합니다.</p></div></li>
-      <li><span>2</span><div><h2>셀렉과 보정</h2><p>동아리방 컴퓨터에서 전체 원본을 보며 고르고, 원본을 덮어쓰지 않고 별점·플래그로 표시합니다.</p></div></li>
-      <li><span>3</span><div><h2>공유용 사진 만들기</h2><p>JPEG, sRGB, 품질 92, 장축 3000px로 새 파일을 만들어 03_EXPORT_3000에 저장합니다.</p></div></li>
-      <li><span>4</span><div><h2>Google 포토에 공유</h2><p>03_EXPORT_3000의 사진만 업로드합니다. 원본 RAW는 올리지 않습니다.</p></div></li>
-      <li><span>5</span><div><h2>NAS에 백업</h2><p>행사 폴더 전체를 NAS에 복사하고 NAS에서 파일을 직접 열어 확인합니다.</p></div></li>
-    </ol>
-  </section>
+      <div class="grid three">
+        <article class="card"><span class="number">1</span><h3>신호</h3><p>별빛과 은하수의 먼지띠처럼 매 장 같은 위치에 반복되는 정보입니다. 어두운 장소, 밝은 렌즈, 긴 총노출이 신호를 늘립니다.</p></article>
+        <article class="card"><span class="number">2</span><h3>노이즈</h3><p>센서 열, 전자 회로, 광자 자체의 불규칙성으로 생기는 얼룩입니다. 장수를 늘려 평균내면 랜덤 노이즈가 줄어듭니다.</p></article>
+        <article class="card"><span class="number">3</span><h3>스택</h3><p>지구 자전 때문에 이동한 별을 같은 위치로 정렬한 뒤 평균내는 작업입니다. 4배 많은 프레임은 이론상 신호대잡음비를 약 2배 개선합니다.</p></article>
+      </div>
 
-  <section>
-    <div class="title"><span>03</span><div><h1>공유용 내보내기 설정</h1><p>Google 포토에는 아래 설정으로 만든 공유용 사진을 올립니다.</p></div></div>
-    <dl><div><dt>파일 형식</dt><dd>JPEG</dd></div><div><dt>색상 공간</dt><dd>sRGB</dd></div><div><dt>품질</dt><dd>92</dd></div><div><dt>크기</dt><dd>장축 3000px</dd></div><div><dt>저장 위치</dt><dd>03_EXPORT_3000</dd></div><div><dt>파일 이름</dt><dd>YYYYMMDD_행사명_0001.jpg</dd></div></dl>
-    <div class="important"><b>중요</b>“원본으로 내보내기”가 아니라 <strong>원본에서 공유용 JPEG를 새로 만든다</strong>고 안내합니다.</div>
-  </section>
-  <footer>폴더 규칙을 바꿀 때는 기존 폴더를 한꺼번에 수정하지 말고 다음 학기부터 적용합니다.</footer>
-</main>
+      <div class="section">
+        <h3>처음 가장 많이 헷갈리는 네 가지</h3>
+        <div class="table-wrap"><table><thead><tr><th>개념</th><th>하는 일</th><th>하지 못하는 일</th><th>실전 판단</th></tr></thead><tbody>
+          <tr><td>ISO</td><td>센서가 읽은 신호를 기록 단계에서 증폭</td><td>렌즈로 들어오는 광자 수를 늘리지 못함</td><td>리드 노이즈가 충분히 낮고 밝은 별이 포화되지 않는 지점 선택</td></tr>
+          <tr><td>단일 노출</td><td>한 장에 담기는 신호와 별 흐름을 결정</td><td>고정 삼각대에서 무한히 늘릴 수 없음</td><td>NPF 상한과 RN20 하한을 비교하고 현장 확대 검사</td></tr>
+          <tr><td>총노출</td><td>여러 장의 누적 신호와 최종 SNR을 개선</td><td>초점 실패·구름·흔들림을 자동 복구하지 못함</td><td>최소 15분, 가능하면 30~60분을 불량 프레임 제외 후 확보</td></tr>
+          <tr><td>캘리브레이션</td><td>먼지·비네팅·핫픽셀 같은 고정 패턴을 보정</td><td>랜덤 노이즈를 공짜로 줄이지 않으며, 잘못 찍으면 오히려 추가</td><td>조건이 정확히 맞는 프레임만 사용하고 전후 비교</td></tr>
+        </tbody></table></div>
+      </div>
+
+      <div class="section">
+        <h3>한 장을 길게 찍지 않고 여러 장을 찍는 이유</h3>
+        <p>고정 삼각대에서는 지구가 회전하는 동안 별이 센서 위를 이동합니다. 셔터를 오래 열면 더 많은 빛을 받지만 별이 선으로 늘어납니다. 그래서 <strong>별이 점으로 보이는 최대 셔터</strong>까지만 한 장을 노출하고, 같은 사진을 수십~수백 장 연속 촬영해 총노출을 확보합니다.</p>
+        <div class="callout tip"><p><strong>중요한 우선순위:</strong> 어두운 장소 → 정확한 초점 → 별이 흐르지 않는 셔터 → 충분한 총노출 → 후처리 순서입니다. 보정 프로그램은 나쁜 장소와 실패한 초점을 복구하지 못합니다.</p></div>
+      </div>
+
+      <div class="gallery">
+        <figure class="media">
+          <img src="assets/external/milky-way-concept-nasa.jpg" alt="위에서 내려다본 막대나선형 은하수 개념도">
+          <figcaption><b>우리가 촬영하는 띠의 정체.</b> 태양계는 은하수 원반 내부에 있기 때문에 밤하늘에서는 은하 원반을 옆으로 바라본 빛의 띠로 보입니다. 은하 중심 방향은 별과 먼지가 밀집해 사진에서 가장 밝고 복잡하게 나타납니다. 이미지: NASA/JPL-Caltech, <a href="https://images.nasa.gov/details/PIA10748" target="_blank" rel="noreferrer">PIA10748</a>.</figcaption>
+        </figure>
+        <figure class="media">
+          <img src="assets/external/star-trails-cc-by-sa.jpg" alt="북극성 주변으로 원호를 그린 별 궤적 장노출 사진">
+          <figcaption><b>별 흐름이 생기는 이유.</b> 카메라가 고정된 동안 지구가 자전하면 별은 천구의 극을 중심으로 이동해 선으로 기록됩니다. 은하수 촬영에서는 이 선이 눈에 띄기 전 셔터를 닫고 여러 장을 쌓습니다. 사진: Carlos Adampol Galindo, <a href="https://commons.wikimedia.org/wiki/File:20_minutos_bajo_la_gu%C3%ADa_de_Polaris_(14354035113).jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a>, CC BY-SA 2.0.</figcaption>
+        </figure>
+      </div>
+
+      <div class="section">
+        <h3>은하수 중심부는 무엇인가?</h3>
+        <p>사진에서 밝고 굵게 보이는 부분은 궁수자리 방향의 은하 중심부입니다. 여름철 한국에서 남쪽 하늘을 향해 촬영하는 이유도 이 방향이 지평선 위로 올라오기 때문입니다. 검게 갈라진 부분은 빈 공간이 아니라 뒤쪽 별빛을 가리는 성간 먼지입니다. 보정할 때 이 암흑대를 노이즈나 광해로 오인해 지우지 않는 것이 중요합니다.</p>
+        <figure class="media compact">
+          <img src="assets/external/milky-way-map-cc-by-sa.png" alt="태양의 위치, 은하 중심, 나선팔과 별자리 방향이 표시된 은하수 지도">
+          <figcaption><b>은하수 구조 지도.</b> 태양은 중심이 아니라 Orion Spur 부근에 있으며, 지구에서 궁수자리 방향을 보면 밝은 중심부를 향하게 됩니다. 지도: Pablo Carlos Budassi, <a href="https://commons.wikimedia.org/wiki/File:Milky_way_map.png" target="_blank" rel="noreferrer">Wikimedia Commons</a>, CC BY-SA 4.0, 변경 없음.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="media">
+        <img src="assets/milkyway/1572555-01.jpg" alt="어두운 밤하늘 아래 수직으로 솟은 은하수 최종 사진">
+        <figcaption><b>완성 결과 예시.</b> 핵심은 한 장의 과도한 밝기가 아니라 충분한 총노출과 단계별 보정입니다. 사용자 작성 <a href="https://gall.dcinside.com/mgallery/board/view/?id=digitalpicture&amp;no=1572555" target="_blank" rel="noreferrer">은하수 촬영·보정 글</a>의 촬영 결과.</figcaption>
+      </figure>
+
+      <details>
+        <summary>심화: 장수를 늘리면 어느 정도 좋아지나?</summary>
+        <div><p>이상적인 조건에서 신호대잡음비는 장수의 제곱근에 비례합니다. 1장에서 4장으로 늘리면 약 2배, 16장이면 약 4배, 100장이면 약 10배입니다. 따라서 후반으로 갈수록 개선 폭은 작아지지만, 은하수 먼지 구조를 부드럽게 꺼내려면 총노출이 여전히 중요합니다. 구름, 흔들림, 초점 실패 프레임을 섞으면 이 관계가 깨지므로 촬영 후 불량 프레임을 제외하세요.</p></div>
+      </details>
+    </section>
+
+    <!-- =========================================================
+         PART 2. 장소와 날짜
+         ========================================================= -->
+    <section class="part" id="plan">
+      <div class="part-head">
+        <div class="part-no"><span>02</span> 촬영 계획</div>
+        <h2>장소·방향·달·날씨를 겹쳐 본다</h2>
+        <p class="lead">좋은 장소는 단순히 산속이 아닙니다. 광해가 적고, 은하수 방향의 시야가 열려 있고, 달빛과 구름이 적으며, 합법적이고 안전하게 머물 수 있어야 합니다.</p>
+      </div>
+
+      <div class="section" id="place">
+        <p class="kicker">STEP 1 · 장소 후보</p>
+        <h3>Light Pollution Map으로 후보를 좁히기</h3>
+        <ol class="steps">
+          <li><h4>Bortle 5~6 이하부터 찾기</h4><p>Bortle 숫자가 낮을수록 하늘이 어둡습니다. 입문은 5~6에서도 가능하지만, 결과 차이를 크게 느끼려면 4 이하를 우선합니다.</p></li>
+          <li><h4>도시 광원의 방향 보기</h4><p>촬영지 자체보다 <strong>은하수가 뜨는 방향</strong> 뒤에 큰 도시가 있는지가 중요합니다. 남쪽 하늘에 밝은 도시가 있으면 은하수 중심부가 묻힐 수 있습니다.</p></li>
+          <li><h4>위성 지도와 거리뷰로 전경 확인</h4><p>해안, 저수지, 나무, 산 능선 같은 전경과 주차·접근로를 확인합니다. 정확한 촬영 위치는 낮에 직접 답사해 결정합니다.</p></li>
+        </ol>
+        <div class="callout warn"><p><strong>지도 색만 믿지 마세요.</strong> 공장 조명, 가로등, 차량 불빛, 해무와 미세먼지는 지도에 충분히 반영되지 않을 수 있습니다. 렌즈 앞에 직접 들어오는 조명은 Bortle 값보다 더 큰 문제입니다.</p></div>
+      </div>
+
+      <div class="section">
+        <h3>Bortle 등급을 현장에서 해석하는 법</h3>
+        <div class="table-wrap"><table><thead><tr><th>등급</th><th>대략적인 하늘</th><th>은하수 촬영 판단</th><th>현장 대응</th></tr></thead><tbody>
+          <tr><td>1~2</td><td>매우 어두움, 은하수 구조와 암흑대가 육안으로 뚜렷</td><td>최상. 하늘 신호가 빠르게 쌓임</td><td>전경이 너무 어두우므로 블루아워 전경을 별도 촬영할 수 있음</td></tr>
+          <tr><td>3~4</td><td>지평선 일부에 광해 돔, 천정 은하수는 선명</td><td>권장. 장소와 방향을 잘 고르면 좋은 결과</td><td>도시 반대 방향으로 구도, 30분 이상 총노출</td></tr>
+          <tr><td>5~6</td><td>하늘이 밝고 은하수 대비가 낮음</td><td>입문 가능. 후처리 부담 증가</td><td>은하수가 높은 시간, 달 없는 시간, 30~60분 총노출 권장</td></tr>
+          <tr><td>7~9</td><td>도시 하늘, 은하수가 육안으로 거의 보이지 않음</td><td>풍경 은하수는 매우 어려움</td><td>이동이 우선. 협대역 딥스카이는 별도 장비·방식이 필요</td></tr>
+        </tbody></table></div>
+        <p class="result-note">Bortle은 위치의 영구 등급표가 아니라 관측 조건을 설명하는 척도입니다. 같은 장소도 습도, 연무, 눈, 구름, 인근 조명에 따라 실제 하늘 밝기가 달라집니다.</p>
+      </div>
+
+      <div class="section">
+        <p class="kicker">STEP 2 · 은하수와 달</p>
+        <h3>Stellarium 또는 PhotoPills로 시간과 구도 정하기</h3>
+        <div class="grid two">
+          <article class="card"><h4>은하수 중심부</h4><p>한국에서는 은하수 중심부가 대체로 봄 새벽부터 보이기 시작해 여름 밤에 관측하기 편해지고, 가을에는 초저녁으로 이동합니다. 앱에서 날짜·장소를 입력하고 중심부의 방위각과 고도를 확인하세요.</p></article>
+          <article class="card"><h4>달</h4><p>월령만 보지 말고 촬영 시간의 달 고도와 방향을 봅니다. 달이 지평선 아래라면 보름 전후라도 촬영 시간이 생길 수 있고, 초승달도 은하수 방향에 떠 있으면 대비를 낮춥니다.</p></article>
+        </div>
+        <ul class="plain-list">
+          <li>원하는 전경을 기준으로 은하수 중심부가 왼쪽·위·오른쪽 어디에 놓일지 미리 캡처합니다.</li>
+          <li>현장에서는 나침반 오차가 생길 수 있으므로 밝을 때 지형 기준점을 정해 둡니다.</li>
+          <li>은하수 아치 파노라마는 중심부뿐 아니라 아치 양끝의 방향과 촬영 시간을 함께 확인합니다.</li>
+        </ul>
+        <div class="table-wrap"><table><thead><tr><th>시기(한국 기준)</th><th>중심부가 편한 시간대</th><th>사진의 성격</th><th>주의</th></tr></thead><tbody>
+          <tr><td>3~4월</td><td>새벽·일출 전</td><td>낮은 중심부와 수평 구도, 비교적 맑은 봄 공기</td><td>남동쪽 시야와 철수 후 운전 피로</td></tr>
+          <tr><td>5~6월</td><td>자정 전후~새벽</td><td>중심부가 점차 높아지고 촬영 시간이 길어짐</td><td>황사·연무와 이슬</td></tr>
+          <tr><td>7~8월</td><td>초저녁~자정 이후</td><td>세로 은하수와 아치 모두 계획하기 쉬움</td><td>장마·습도·벌레·열 노이즈</td></tr>
+          <tr><td>9~10월</td><td>해진 뒤 초저녁</td><td>서쪽으로 기우는 중심부와 빠른 촬영</td><td>관측 가능 시간이 짧아 날짜·구도 사전 확인 필수</td></tr>
+          <tr><td>11~2월</td><td>중심부 촬영 비수기</td><td>겨울 은하수·오리온 등 다른 대상에 적합</td><td>밝은 중심부가 밤 시간대 지평선 아래</td></tr>
+        </tbody></table></div>
+        <p class="result-note">월별 표는 계획의 출발점입니다. 해마다 같은 날짜라도 은하수 위치는 비슷하지만 달과 날씨는 달라지므로 Stellarium/PhotoPills에서 실제 촬영 시각을 확정하세요.</p>
+      </div>
+
+      <div class="section">
+        <p class="kicker">STEP 3 · 날씨와 안전</p>
+        <h3>출발 전 마지막 체크</h3>
+        <div class="checklist">
+          <div>기상청 단기예보와 레이더에서 구름·강수 확인</div><div>습도·이슬점 차이가 작으면 렌즈 히터 준비</div>
+          <div>강풍이면 센터컬럼을 내리고 가방으로 삼각대 안정화</div><div>남쪽 지평선의 연무·미세먼지 확인</div>
+          <div>주차 가능 구역, 출입 시간, 사유지 여부 확인</div><div>헤드랜턴, 보조 배터리, 방한복, 물 준비</div>
+          <div>동행자와 위치·귀가 시간을 공유</div><div>도로변 정차, 통제구역, 절벽 가장자리 촬영 금지</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 3. 현장 촬영
+         ========================================================= -->
+    <section class="part" id="shoot">
+      <div class="part-head">
+        <div class="part-no"><span>03</span> 현장 촬영</div>
+        <h2>구도보다 먼저 초점과 노출을 고정한다</h2>
+        <p class="lead">현장에서는 한 번에 모든 값을 맞추려 하지 마세요. 삼각대 고정 → 구도 → 초점 → 셔터 → 조리개 → ISO → 시험 촬영 → 연속 촬영 순서로 하나씩 확정합니다.</p>
+      </div>
+
+      <div class="section">
+        <h3>장비 체크리스트</h3>
+        <div class="grid three">
+          <article class="card"><h4>필수</h4><ul><li>RAW 촬영 가능한 카메라</li><li>광각 렌즈</li><li>튼튼한 삼각대</li><li>인터벌 기능 또는 릴리즈</li><li>충전 배터리 2개 이상</li></ul></article>
+          <article class="card"><h4>실패를 줄이는 도구</h4><ul><li>렌즈 히터와 보조 배터리</li><li>헤드랜턴의 붉은 조명</li><li>초점링 고정용 약한 테이프</li><li>렌즈 닦개·블로어</li><li>메모리카드 여유 공간</li></ul></article>
+          <article class="card"><h4>구도 확장</h4><ul><li>L플레이트</li><li>수평계</li><li>전경용 작은 조명</li><li>파노라마 헤드</li><li>검은 천 또는 렌즈 가림막</li></ul></article>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>카메라 기본 설정과 이유</h3>
+        <dl class="settings">
+          <dt>파일 형식</dt><dd><strong>RAW.</strong> 센서 정보가 더 많이 남아 화이트밸런스, 그림자, 색과 노이즈를 조정하기 쉽습니다. RAW+JPEG는 현장 공유가 필요할 때만 사용합니다.</dd>
+          <dt>노출 모드</dt><dd><strong>M 모드.</strong> 모든 Light 프레임의 셔터·조리개·ISO가 같아야 스택이 안정적입니다.</dd>
+          <dt>초점</dt><dd><strong>MF.</strong> AF로 밝은 별을 잡은 뒤 MF로 전환하거나, 라이브뷰 10배 확대에서 별이 가장 작아지는 지점을 찾습니다. 무한대 표시는 정확한 초점이 아닐 수 있습니다.</dd>
+          <dt>조리개</dt><dd>최대 개방에서 시작하고 모서리 별이 새·나비 모양으로 퍼지면 1/3~1스톱 조입니다. 조인 만큼 장수를 늘려 총노출을 보완합니다.</dd>
+          <dt>셔터</dt><dd>아래 NPF 계산값부터 시험합니다. 화면을 100% 확대해 별이 선으로 보이면 1~2초 줄입니다.</dd>
+          <dt>ISO</dt><dd>ISO 800~3200에서 시작합니다. 히스토그램을 오른쪽으로 옮기려고 하이라이트를 태우지 마세요. ISO는 빛 자체를 늘리지 않으며 센서 신호의 증폭 방식입니다.</dd>
+          <dt>화이트밸런스</dt><dd>RAW라면 후조정 가능. 현장 화면 판단용으로 3,800~4,200K, 틴트 0 부근에서 시작합니다.</dd>
+          <dt>손떨림 보정</dt><dd>삼각대에서는 렌즈·바디 손떨림 보정을 끕니다. 장노출 노이즈 감소도 끄고 별도 Dark를 촬영해야 프레임 사이 공백이 없습니다.</dd>
+          <dt>인터벌</dt><dd>노출 종료 후 1~2초 간격. 카메라 버퍼가 밀리지 않는지 첫 10장을 확인합니다. 전자 선막·전자 셔터는 별 사진에서 밴딩이 생기지 않는지 기종별 시험이 필요합니다.</dd>
+        </dl>
+      </div>
+
+      <div class="section">
+        <h3>초점을 실패하지 않는 6단계</h3>
+        <ol class="steps">
+          <li><h4>렌즈와 카메라를 MF로 전환</h4><p>줌 렌즈는 사용할 초점거리를 먼저 정합니다. 이후 줌을 건드리면 초점과 Flat 조건이 바뀝니다.</p></li>
+          <li><h4>밝은 별 또는 먼 불빛 찾기</h4><p>화면 중앙 근처의 밝은 별을 라이브뷰에 놓고 10배 확대합니다.</p></li>
+          <li><h4>별이 가장 작아지는 지점 찾기</h4><p>초점링을 앞뒤로 천천히 움직이며 별의 테두리와 색 번짐이 최소인 위치를 찾습니다.</p></li>
+          <li><h4>시험 사진을 100% 확대</h4><p>라이브뷰만 믿지 말고 실제 RAW 한 장을 찍어 중앙과 모서리 별을 확인합니다.</p></li>
+          <li><h4>초점링 고정</h4><p>약한 테이프로 고정하되 렌즈 표면을 손상시키지 않도록 합니다.</p></li>
+          <li><h4>20~30분마다 재확인</h4><p>기온이 내려가면 렌즈 초점이 이동할 수 있습니다. 렌즈 히터를 켠 뒤에도 다시 확인합니다.</p></li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <h3>시험 촬영 판독법</h3>
+        <div class="grid two">
+          <article class="card"><h4>확대해서 보는 것</h4><ul><li>중앙 별이 점인가?</li><li>모서리 별의 코마가 허용 가능한가?</li><li>미세 흔들림이 없는가?</li><li>렌즈에 이슬이 맺히지 않았는가?</li></ul></article>
+          <article class="card"><h4>히스토그램에서 보는 것</h4><ul><li>봉우리가 왼쪽 벽에 붙지 않았는가?</li><li>하늘 배경이 대략 왼쪽 1/4~1/3인가?</li><li>가로등·전경 하이라이트가 오른쪽 벽에 붙지 않았는가?</li><li>RGB 한 채널만 심하게 잘리지 않았는가?</li></ul></article>
+        </div>
+        <figure class="media compact">
+          <img src="assets/milkyway/1572555-03.jpg" alt="은하수 촬영 파일의 히스토그램이 왼쪽 4분의 1 부근에 위치한 예시">
+          <figcaption><b>히스토그램 시작점.</b> 봉우리를 왼쪽 벽에서 떼되 너무 오른쪽으로 밀지 않습니다. 카메라, 광해, 구도에 따라 달라지므로 절대 기준이 아닌 현장 판단 기준입니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 4. NPF 계산기
+         ========================================================= -->
+    <section class="part" id="npf">
+      <div class="part-head">
+        <div class="part-no"><span>04</span> 셔터 계산</div>
+        <h2>NPF로 시작값을 계산하고, 별 확대 확인으로 확정한다</h2>
+        <p class="lead">500 룰은 필름 시대의 느슨한 기준입니다. 고화소 카메라에서는 별 흐름이 더 잘 보여 NPF가 보통 더 안전합니다. 아래 계산기는 인터넷 없이 작동합니다.</p>
+      </div>
+
+      <div class="calculator" aria-labelledby="calc-title">
+        <div class="calc-head">
+          <div><h3 id="calc-title">노출 설계실: NPF · RN20 · 촬영량</h3><p>NPF는 별 흐름의 <strong>상한</strong>, RN20은 리드 노이즈 영향을 줄이는 <strong>하한</strong>입니다. 둘을 비교한 뒤 실제 셔터 단계와 촬영량까지 계산합니다.</p></div>
+          <span class="badge required">필수 계산</span>
+        </div>
+        <div class="preset-row" aria-label="센서 빠른 입력">
+          <button class="preset" type="button" data-w="36" data-h="24" data-px="6000">풀프레임 24MP</button>
+          <button class="preset" type="button" data-w="35.9" data-h="23.9" data-px="9504" data-focal="24" data-aperture="2.8" data-read="1.4" data-sky="8.54">원문 61MP · 24mm 사례</button>
+          <button class="preset" type="button" data-w="23.5" data-h="15.6" data-px="6000">APS-C 24MP</button>
+          <button class="preset" type="button" data-w="17.3" data-h="13" data-px="5184">마이크로포서드 20MP</button>
+        </div>
+
+        <div class="calc-section">
+          <h4>1. 별이 점으로 남는 최대 시간</h4>
+          <p>센서 사양의 유효 가로 픽셀 수를 사용합니다. 적위 0°는 별 움직임이 가장 엄격한 쪽이며, 정확도 1은 픽셀 단위 점상을 목표로 합니다.</p>
+          <div class="fields">
+            <div class="field"><label for="sensor-w">센서 가로 (mm)</label><input id="sensor-w" type="number" min="1" step="0.1" value="35.9"></div>
+            <div class="field"><label for="sensor-h">센서 세로 (mm)</label><input id="sensor-h" type="number" min="1" step="0.1" value="23.9"></div>
+            <div class="field"><label for="pixels-w">사진 가로 (px)</label><input id="pixels-w" type="number" min="100" step="1" value="9504"></div>
+            <div class="field"><label for="focal">실제 초점거리 (mm)</label><input id="focal" type="number" min="1" step="0.1" value="24"></div>
+            <div class="field"><label for="aperture">조리개 값 (f/)</label><input id="aperture" type="number" min="0.7" step="0.1" value="2.8"></div>
+            <div class="field"><label for="declination">대상 적위 (°)</label><input id="declination" type="number" min="-80" max="80" step="1" value="0"></div>
+            <div class="field"><label for="accuracy">허용 흐름</label><select id="accuracy"><option value="1">1 · 픽셀 단위 점상</option><option value="2">2 · 작은 흐름 허용</option><option value="3">3 · 축소 출력용</option></select></div>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="result-box"><small>픽셀 피치</small><strong id="pixel-pitch">3.78 μm</strong></div>
+            <div class="result-box"><small>정밀 NPF 상한</small><strong id="npf-result">4.20초</strong></div>
+            <div class="result-box"><small>간이 NPF 참고</small><strong id="npf-simple">8.80초</strong></div>
+            <div class="result-box"><small>픽셀 스케일 기준</small><strong id="plate-scale">2.17초</strong></div>
+            <div class="result-box"><small>200 룰</small><strong id="rule-200">8.29초</strong></div>
+            <div class="result-box"><small>300 룰</small><strong id="rule-300">12.44초</strong></div>
+            <div class="result-box"><small>500 룰</small><strong id="rule-500">20.73초</strong></div>
+          </div>
+          <p class="result-note" id="calc-note">정밀 NPF는 조리개·픽셀 피치·초점거리·적위·허용 흐름을 반영합니다. 결과보다 짧은 실제 셔터 단계도 함께 시험하세요.</p>
+        </div>
+
+        <div class="calc-section">
+          <h4>2. RN20 최소 시간과 충돌 판정</h4>
+          <p>카메라의 해당 ISO 리드 노이즈(e⁻)와 촬영지에서 픽셀당 초당 쌓이는 하늘 배경 전자 수(e⁻/pixel/s)가 필요합니다. 모르면 이 계산은 건너뛰고 히스토그램과 현장 시험을 우선하세요.</p>
+          <div class="fields">
+            <div class="field"><label for="read-noise">리드 노이즈 (e⁻)</label><input id="read-noise" type="number" min="0.01" step="0.01" value="1.4"></div>
+            <div class="field"><label for="sky-rate">하늘 배경률 (e⁻/px/s)</label><input id="sky-rate" type="number" min="0.001" step="0.01" value="8.54"></div>
+            <div class="field"><label for="rn-factor">기준 배수</label><select id="rn-factor"><option value="20">RN20</option><option value="10">RN10</option></select></div>
+          </div>
+          <div class="results">
+            <div class="result-box"><small>RN 최소 노출</small><strong id="rn20-result">4.59초</strong></div>
+          </div>
+          <div class="decision" id="exposure-decision"><strong>판정</strong>RN20이 NPF보다 약간 깁니다. 고정 삼각대에서는 별을 흐르게 하지 말고 4초부터 시험한 뒤 장수를 늘리세요.</div>
+        </div>
+
+        <div class="calc-section">
+          <h4>3. 목표 총노출·시간·저장공간</h4>
+          <p>불량률에는 구름, 흔들림, 차량 불빛으로 버릴 프레임을 포함합니다. Dark/Flat 용량도 함께 예상합니다.</p>
+          <div class="fields">
+            <div class="field"><label for="plan-shutter">실제 셔터 (초)</label><input id="plan-shutter" type="number" min="0.1" step="0.1" value="4"></div>
+            <div class="field"><label for="target-minutes">유효 총노출 (분)</label><input id="target-minutes" type="number" min="1" step="1" value="30"></div>
+            <div class="field"><label for="interval-sec">프레임 간격 (초)</label><input id="interval-sec" type="number" min="0" step="0.1" value="1"></div>
+            <div class="field"><label for="reject-rate">예상 불량률 (%)</label><input id="reject-rate" type="number" min="0" max="80" step="1" value="10"></div>
+            <div class="field"><label for="raw-mb">RAW 한 장 (MB)</label><input id="raw-mb" type="number" min="1" step="1" value="65"></div>
+            <div class="field"><label for="dark-count">Dark 장수</label><input id="dark-count" type="number" min="0" step="1" value="20"></div>
+            <div class="field"><label for="flat-count">Flat 장수</label><input id="flat-count" type="number" min="0" step="1" value="20"></div>
+          </div>
+          <div class="calc-action"><button id="calculate" type="button">전체 다시 계산</button><button id="print-plan" class="soft-button" type="button">현장 요약 인쇄</button><span class="calc-error" id="calc-error" role="alert"></span></div>
+          <div class="results">
+            <div class="result-box"><small>찍을 Light</small><strong id="plan-frames">500장</strong></div>
+            <div class="result-box"><small>연속 촬영 시간</small><strong id="plan-clock">41분 40초</strong></div>
+            <div class="result-box"><small>예상 저장공간</small><strong id="plan-storage">35.1 GB</strong></div>
+            <div class="result-box"><small>유효 Light</small><strong id="plan-good">450장</strong></div>
+          </div>
+          <p class="result-note" id="plan-summary">4초, 1초 간격으로 500장을 촬영하면 10% 제외 후 약 30분의 유효 총노출을 확보합니다.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>계산 결과를 실제 셔터로 바꾸는 법</h3>
+        <ol class="steps">
+          <li><h4>NPF 값 아래의 카메라 셔터를 선택</h4><p>계산이 9.7초라면 10초와 8초를 모두 시험하고, 엄격하게 점상을 원하면 8초를 선택합니다.</p></li>
+          <li><h4>사진 중앙과 모서리를 100% 확대</h4><p>별이 한 방향으로 늘어나면 셔터가 긴 것입니다. 새 날개처럼 퍼지면 셔터보다 렌즈 코마 문제일 가능성이 큽니다.</p></li>
+          <li><h4>은하수의 위치도 고려</h4><p>천구 적도 부근의 별은 화면상 더 빨리 움직입니다. 남쪽 낮은 은하수 중심부를 엄격하게 찍을 때는 계산값보다 10~25% 짧게 시작하세요.</p></li>
+          <li><h4>셔터를 줄인 만큼 장수를 늘리기</h4><p>10초 90장과 5초 180장은 모두 총노출 15분입니다. 한 장의 노출을 억지로 늘리지 말고 전체 장수로 보완합니다.</p></li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <h3>NPF, 200 룰, 500 룰의 차이</h3>
+        <div class="table-wrap"><table><thead><tr><th>방법</th><th>입력</th><th>특징</th><th>사용 판단</th></tr></thead><tbody>
+          <tr><td>정밀 NPF</td><td>조리개, 픽셀 피치, 초점거리, 적위, 허용 흐름</td><td>회절과 화소 밀도, 하늘에서 대상 위치를 함께 반영</td><td>기본 상한으로 권장</td></tr>
+          <tr><td>간이 NPF</td><td>조리개, 픽셀 피치, 실제 초점거리</td><td>빠르지만 적위와 엄격한 허용 흐름을 생략</td><td>다른 계산기와 비교하는 참고값</td></tr>
+          <tr><td>200 룰</td><td>35mm 환산 초점거리</td><td>계산이 빠르고 보수적</td><td>현장에서 즉시 판단할 때</td></tr>
+          <tr><td>500 룰</td><td>35mm 환산 초점거리</td><td>노출은 길지만 확대하면 흐름이 보일 수 있음</td><td>저해상도 출력 또는 별 흐름 허용 시 참고만</td></tr>
+        </tbody></table></div>
+        <div class="callout"><p><strong>공식이 아니라 판단 도구입니다.</strong> 계산식은 렌즈 수차, 손떨림, 대상의 적위, 최종 출력 크기까지 완벽히 반영하지 못합니다. 계산 → 시험 촬영 → 100% 확대 확인이 한 세트입니다.</p></div>
+      </div>
+
+      <div class="gallery">
+        <figure class="media"><img src="assets/milkyway/1617429-01.jpg" alt="적정 노출 계산 자료에서 NPF 관련 값을 입력한 화면"><figcaption><b>NPF 계산 자료.</b> 센서 크기와 화소수로 픽셀 피치를 구하고 실제 초점거리와 조리개를 반영합니다. 사용자 작성 <a href="https://gall.dcinside.com/mgallery/board/view?id=digitalpicture&amp;no=1617429" target="_blank" rel="noreferrer">적정 노출 계산 글</a>.</figcaption></figure>
+        <figure class="media"><img src="assets/milkyway/1572555-02.jpg" alt="카메라 ISO에 따른 입력 환산 리드 노이즈 그래프"><figcaption><b>ISO와 리드 노이즈 예시.</b> 급격히 노이즈가 낮아지는 지점은 촬영 ISO 후보를 정하는 참고값입니다. 그래프는 Photons to Photos 기반 사용자 자료입니다.</figcaption></figure>
+      </div>
+
+      <details>
+        <summary>심화: ISO 불변성과 RN20은 어떻게 쓰나?</summary>
+        <div>
+          <p><strong>ISO 불변성</strong>은 특정 ISO 이상에서 카메라 내부 증폭의 이득이 작아지는 특성을 말합니다. <a href="https://www.photonstophotos.net/Charts/RN_e.htm" target="_blank" rel="noreferrer">Photons to Photos</a>의 Input-referred Read Noise 그래프에서 큰 폭으로 떨어지는 ISO를 후보로 삼되, 별 하이라이트가 잘리지 않는지도 확인합니다.</p>
+          <p><strong>RN20</strong>은 하늘 배경 신호의 포톤 노이즈가 리드 노이즈보다 충분히 커지도록 최소 단일 노출을 판단하는 방법입니다. 이 문서는 <code>t = 20 × readNoise² ÷ skyRate</code>를 사용합니다. 하늘 배경 신호량과 그 신호의 제곱근인 샷 노이즈를 같은 값으로 혼동하면 안 됩니다.</p>
+          <p>Sky Background Calculator 같은 도구의 입력은 카메라 게인·리드 노이즈·하늘 밝기 오차에 민감합니다. RN20 시간이 NPF보다 길다면 고정 삼각대에서는 RN20을 맞추려고 별을 흐르게 하지 말고, NPF 셔터를 유지한 채 장수를 늘리거나 더 어두운 장소로 이동합니다. 원문 사례의 61MP 풀프레임, 24mm f/2.8, 적위 0°, 리드 노이즈 1.4e⁻, 하늘 배경률 8.54e⁻/px/s에서는 정밀 NPF 약 4.2초와 RN20 약 4.6초가 나와 실제 4초가 합리적 시작값입니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- =========================================================
+         PART 5. 촬영량과 캘리브레이션
+         ========================================================= -->
+    <section class="part" id="frames">
+      <div class="part-head">
+        <div class="part-no"><span>05</span> 촬영 세트 완성</div>
+        <h2>Light를 충분히 찍고, 결함을 기록한다</h2>
+        <p class="lead">Light는 실제 하늘, Dark는 열·핫픽셀, Flat은 먼지·비네팅, Bias는 판독 기준을 기록합니다. 모든 프레임은 목적과 조건이 다릅니다.</p>
+      </div>
+
+      <div class="section">
+        <h3>필요 장수와 촬영 조건</h3>
+        <div class="table-wrap"><table><thead><tr><th>종류</th><th>무엇을 기록하나</th><th>촬영 조건</th><th>권장 장수</th><th>생략 판단</th></tr></thead><tbody>
+          <tr><td>Light</td><td>은하수와 전경의 실제 신호</td><td>같은 구도·초점·조리개·셔터·ISO로 연속 촬영</td><td>최소 15분, 권장 30~60분</td><td>생략 불가</td></tr>
+          <tr><td>Dark</td><td>열 노이즈와 핫픽셀</td><td>렌즈 캡, Light와 같은 셔터·ISO, 비슷한 온도</td><td>20장 전후</td><td>최신 센서·짧은 노출에서 시험적으로 생략 가능</td></tr>
+          <tr><td>Flat</td><td>비네팅과 센서 먼지</td><td>초점·줌·조리개 유지, 균일한 밝은 면, 히스토그램 중앙 부근</td><td>20장 전후</td><td>풍경 스택 단순 경로에서 렌즈 프로파일로 대체 가능하나 정확도는 낮음</td></tr>
+          <tr><td>Bias</td><td>최단 노출의 판독 패턴</td><td>렌즈 캡, 같은 ISO, 카메라 최단 셔터</td><td>20~50장</td><td>사용하는 Siril 스크립트와 Dark/Flat 방식에 따라 생략</td></tr>
+        </tbody></table></div>
+        <div class="lesson">
+          <span class="badge recommended">권장</span><span class="badge caution">조건 일치 필수</span>
+          <h3>Flat을 성공시키는 현장 순서</h3>
+          <div class="lesson-grid">
+            <div><b>입력</b><p>Light 촬영 때의 렌즈, 초점거리, 초점 위치, 조리개를 그대로 유지합니다. 렌즈를 빼거나 줌링을 움직이면 먼지·비네팅 패턴이 달라집니다.</p></div>
+            <div><b>촬영</b><p>밝기와 질감이 균일한 면을 화면 가득 채우고 Av 또는 M으로 촬영합니다. 플리커가 생기지 않도록 너무 빠른 셔터를 피합니다.</p></div>
+            <div><b>정상 결과</b><p>히스토그램이 양 끝에 닿지 않고 대략 중앙~오른쪽 70~80% 안쪽에 있으며, 20장 모두 밝기가 비슷합니다.</p></div>
+            <div><b>실패 신호</b><p>일부 채널 포화, 천/화면 무늬, 손이나 그림자, 프레임별 밝기 급변이 보이면 다시 찍습니다.</p></div>
+          </div>
+        </div>
+        <details><summary>Bias를 항상 찍어야 하나?</summary><div><p>아닙니다. 카메라와 Siril 스크립트 구성에 따라 실제 Bias, Flat과 같은 조건의 Flat-Dark, 또는 수치로 만든 synthetic bias를 사용합니다. 특히 일부 최신 CMOS는 최단 셔터 Bias의 패턴이 긴 노출과 다를 수 있습니다. 사용하는 preprocessing 스크립트가 요구하는 폴더와 프레임부터 확인하고, 불필요한 Bias를 관성적으로 추가하지 마세요.</p></div></details>
+      </div>
+
+      <div class="section">
+        <h3>총노출과 장수 계산</h3>
+        <p><strong>장수 = 목표 총노출(초) ÷ 한 장 셔터(초)</strong>입니다. 8초 사진으로 15분을 만들려면 900÷8≈113장이므로 여유 있게 120장을 찍습니다. 30분이면 약 225장입니다. 프레임 사이 2초 공백은 총노출에 포함되지 않습니다.</p>
+        <div class="grid three">
+          <article class="card"><h4>입문</h4><p>8초 × 120장 = 16분<br>빠른 실습과 구도 검증용</p></article>
+          <article class="card"><h4>권장</h4><p>8초 × 240장 = 32분<br>노이즈와 먼지띠 표현의 균형</p></article>
+          <article class="card"><h4>여유 촬영</h4><p>8초 × 450장 = 60분<br>불량 프레임 제거 여유 확보</p></article>
+        </div>
+      </div>
+
+      <div class="callout warn"><p><strong>RAW 캘리브레이션 전에는 기하 보정을 하지 않습니다.</strong> Siril에서 Light·Dark·Flat·Bias를 픽셀 단위로 보정하려면 크롭, 회전, 렌즈 왜곡 보정, AI 노이즈 제거를 먼저 적용하지 마세요. Sequator에 현상된 16-bit TIFF를 넣는 별도 경로와 섞지 않습니다.</p></div>
+
+      <div class="section">
+        <h3>파일을 잃지 않는 폴더 구조</h3>
+        <dl class="recipe">
+          <dt>01_RAW/light</dt><dd>카메라 원본 Light. 복사 후 읽기 전용처럼 보존하고 절대 덮어쓰지 않습니다.</dd>
+          <dt>01_RAW/dark · flat · bias</dt><dd>캘리브레이션 프레임을 종류별로 구분합니다. 다른 날짜·온도·ISO 세트와 섞지 않습니다.</dd>
+          <dt>02_STACK</dt><dd>Sequator 또는 Siril의 스택 결과. <code>01_stack_linear_16bit.tif</code>처럼 단계 번호를 붙입니다.</dd>
+          <dt>03_EDIT</dt><dd><code>02_gradient_removed.tif</code>, <code>03_denoised.tif</code>, <code>04_stretched.tif</code>처럼 단계마다 새 파일을 저장합니다.</dd>
+          <dt>04_EXPORT</dt><dd>웹용 sRGB JPEG와 인쇄용 TIFF를 분리합니다. 같은 이름 덮어쓰기를 피하려면 날짜·장소·버전을 붙입니다.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 6. 전체 후처리 흐름
+         ========================================================= -->
+    <section class="part" id="workflow">
+      <div class="part-head">
+        <div class="part-no"><span>06</span> 후처리 선택</div>
+        <h2>사진 종류에 맞는 한 경로만 고른다</h2>
+        <p class="lead">모든 프로그램을 반드시 쓸 필요는 없습니다. 전경이 있는 풍경 은하수와 전경 없는 하늘 중심 사진은 정렬 방식이 다릅니다.</p>
+      </div>
+
+      <div class="grid two">
+        <article class="card"><span class="number">A</span><h3>풍경 은하수 · 초보 권장</h3><p><strong>Sequator → GraXpert → Siril → Lightroom</strong></p><ul><li>고정된 산·나무·건물과 움직이는 별이 함께 있음</li><li>Sequator의 Freeze ground 사용</li><li>필요하면 Photoshop에서 전경 경계 정리</li></ul></article>
+        <article class="card"><span class="number">B</span><h3>하늘 중심 · 고급</h3><p><strong>Siril 스택 → GraXpert → StarNet → Siril/Photoshop → Lightroom</strong></p><ul><li>전경이 없거나 하늘과 전경을 따로 촬영함</li><li>캘리브레이션·정렬·통합을 세밀하게 제어</li><li>별과 성운을 분리해 선택적으로 조정</li></ul></article>
+      </div>
+
+      <div class="section">
+        <h3>운영체제와 사진 유형으로 실제 경로 확정</h3>
+        <div class="path-grid">
+          <article class="path-card"><span class="badge recommended">Windows · 전경 포함</span><h4>Sequator 중심</h4><p>RAW/선형 TIFF → Sequator의 Freeze ground → 16-bit TIFF → GraXpert → Siril 또는 Lightroom → 필요 시 Photoshop. 산·나무가 있는 한 장 구도에 가장 간단합니다.</p></article>
+          <article class="path-card"><span class="badge recommended">macOS · 전경 포함</span><h4>하늘·전경 분리</h4><p>Siril에서 하늘 프레임 스택 → GraXpert/Siril 보정 → Photoshop에서 별도 전경과 마스크 합성. Sequator는 macOS 네이티브 버전이 없으므로 Windows 실행 환경 없이는 이 경로가 안전합니다.</p></article>
+          <article class="path-card"><span class="badge optional">모든 OS · 하늘만</span><h4>Siril 중심</h4><p>RAW 캘리브레이션 → 별 정렬 → rejection 스택 → GraXpert → 선택적으로 StarNet → Siril/Lightroom. 지상 전경이 없을 때 가장 일관된 경로입니다.</p></article>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <span class="badge caution">경로 혼용 주의</span>
+        <h3>RAW 캘리브레이션과 현상 TIFF 스택은 서로 다른 출발점</h3>
+        <div class="lesson-grid">
+          <div><b>RAW → Siril</b><p>왜곡 보정·크롭·AI 노이즈 제거 전 원본을 Light/Dark/Flat/Bias와 픽셀 단위로 보정합니다.</p></div>
+          <div><b>현상 TIFF → Sequator</b><p>모든 Light에 완전히 같은 렌즈·색·노출 현상을 적용한 선형 16-bit TIFF를 사용합니다. 이때 RAW용 캘리브레이션 프레임을 뒤늦게 섞지 않습니다.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>프로그램 역할과 파일 연결</h3>
+        <div class="table-wrap"><table><thead><tr><th>도구</th><th>운영체제</th><th>핵심 역할</th><th>권장 입력</th><th>권장 출력</th></tr></thead><tbody>
+          <tr><td>Sequator</td><td>Windows 10/11 64-bit</td><td>별 정렬과 고정 전경 스택</td><td>RAW 또는 선형 16-bit TIFF</td><td>16-bit TIFF</td></tr>
+          <tr><td>Siril</td><td>macOS · Windows · Linux</td><td>캘리브레이션, 정렬, 스택, 배경, 색, 스트레치</td><td>RAW, FITS, 선형 TIFF</td><td>FITS 작업본, 16-bit TIFF</td></tr>
+          <tr><td>GraXpert</td><td>macOS · Windows · Linux</td><td>그라디언트 제거와 AI 디노이즈</td><td>선형 또는 스트레치 전후 이미지</td><td>16/32-bit TIFF·FITS</td></tr>
+          <tr><td>StarNet</td><td>macOS · Windows · Linux</td><td>별과 배경 분리</td><td>정리된 TIFF·FITS</td><td>starless와 별 레이어</td></tr>
+          <tr><td>Lightroom</td><td>macOS · Windows</td><td>전체·부분 색/톤과 최종 출력</td><td>16-bit TIFF</td><td>sRGB JPEG, TIFF</td></tr>
+          <tr><td>Photoshop</td><td>macOS · Windows</td><td>전경·하늘 합성, 레이어 마스크, 별 재결합</td><td>16-bit TIFF 레이어</td><td>PSD/PSB 작업본, TIFF/JPEG</td></tr>
+        </tbody></table></div>
+      </div>
+
+      <div class="callout tip"><p><strong>선형 이미지란?</strong> 스택 직후 화면에서 매우 어둡게 보이지만 센서 신호 비율이 아직 유지된 이미지입니다. 배경 제거와 천체 전용 색 보정은 가능하면 선형 단계에서 하고, Histogram Transformation으로 밝기를 펼친 뒤 일반 사진 보정을 진행합니다.</p></div>
+    </section>
+
+    <!-- =========================================================
+         PART 7. Sequator
+         ========================================================= -->
+    <section class="part" id="sequator">
+      <div class="part-head">
+        <div class="part-no"><span>07</span> 풍경 스택</div>
+        <h2>Sequator: 전경은 고정하고 별만 맞춘다</h2>
+        <p class="lead">Sequator는 Windows 전용입니다. 같은 위치에서 고정 삼각대로 촬영한 풍경 은하수에 적합합니다. 첫 결과는 최소 옵션으로 만들고, 정렬이 정상인지 확인한 뒤 기능을 하나씩 추가하세요.</p>
+      </div>
+
+      <div class="section">
+        <h3>입력부터 저장까지</h3>
+        <ol class="steps">
+          <li><h4><code>Star images</code>에 Light 선택</h4><p>같은 초점거리·조리개·셔터·ISO의 연속 RAW를 넣습니다. 흔들림, 구름, 초점 실패 프레임은 먼저 제외합니다.</p><span class="result">확인: 파일 수와 촬영 순서가 맞아야 합니다.</span></li>
+          <li><h4><code>Base image</code> 지정</h4><p>전경이 가장 깨끗하고 흔들림 없는 중간 프레임을 선택합니다. 생략하면 보통 파일명 순서의 중간 사진이 자동 선택됩니다.</p></li>
+          <li><h4><code>Noise images</code>와 <code>Vignetting images</code></h4><p>Dark는 Noise images, Flat은 Vignetting images에 넣습니다. 조건이 맞지 않는 프레임은 넣지 않는 편이 낫습니다.</p></li>
+          <li><h4><code>Composition → Freeze ground</code></h4><p>전경이 고정된 풍경 사진에서 선택합니다. 최소 4장 이상, 동일 노출의 사진이 필요합니다.</p></li>
+          <li><h4><code>Sky Region → Irregular mask</code></h4><p>브러시로 하늘과 별 영역을 넓게 칠하되 산·나무·건물에는 닿지 않게 합니다. 우클릭은 지우기, 휠은 브러시 크기 조절입니다.</p></li>
+          <li><h4>보조 옵션은 필요한 것만</h4><p>모서리 정렬이 어긋날 때 <code>Reduce distor. effects</code>, Dark가 없을 때 <code>Reduce dynamic noises</code>를 시험합니다. 처음에는 Auto brightness와 광해 제거를 끕니다.</p></li>
+          <li><h4>Output을 16-bit TIFF로 저장</h4><p>후처리 여유를 위해 JPEG가 아닌 TIFF를 선택합니다. 원본 폴더와 분리하고 새 이름으로 저장합니다.</p><span class="result">정상 결과: 별은 점, 전경은 선명, 가장자리 검은 영역은 크롭 가능한 정도.</span></li>
+        </ol>
+      </div>
+
+      <div class="gallery">
+        <figure class="media"><img src="assets/milkyway/1572555-04.jpg" alt="Sequator 초기 화면의 Star images와 출력 항목"><figcaption><b>1. 입력 화면.</b> Star images, Base image, Noise images, Vignetting images, Output 순서로 지정합니다.</figcaption></figure>
+        <figure class="media"><img src="assets/milkyway/1572555-05.jpg" alt="Sequator에 여러 장의 별 사진을 추가하는 화면"><figcaption><b>2. Light 선택.</b> 같은 설정의 연속 촬영 파일만 묶습니다.</figcaption></figure>
+        <figure class="media"><img src="assets/milkyway/1572555-08.jpg" alt="Sequator Sky Region에서 Irregular mask를 선택하는 화면"><figcaption><b>3. Irregular mask.</b> 전경이 불규칙하면 하늘 영역을 브러시로 지정합니다.</figcaption></figure>
+        <figure class="media"><img src="assets/milkyway/1572555-09.jpg" alt="Sequator 화면에서 하늘 부분을 마스크로 칠한 상태"><figcaption><b>4. 하늘 마스크.</b> 대부분의 별을 포함하되 전경을 침범하지 않습니다.</figcaption></figure>
+      </div>
+      <div class="checkpoint"><strong>Sequator 통과 기준</strong><ul><li>중앙과 모서리 별이 한 점이며 이중상이 없다.</li><li>산·나무 경계가 물결치거나 투명하게 겹치지 않는다.</li><li>출력이 JPEG가 아닌 16-bit TIFF이며 원본과 다른 이름이다.</li><li>검은 가장자리는 다음 단계 시작 전에 크롭한다.</li></ul></div>
+
+      <details>
+        <summary>Sequator 결과가 이상할 때 옵션 판단</summary>
+        <div><p><strong>전경이 물결치면</strong> 마스크가 전경을 침범했거나 바람에 나뭇잎·물이 움직인 경우입니다. Base image를 바꾸고 경계 마스크를 다시 그립니다. <strong>모서리 별이 이중으로 보이면</strong> Reduce distor. effects의 Lens 또는 Complex를 시험합니다. <strong>색과 밝기가 과하면</strong> Auto brightness, HDR, Reduce light pollution을 끄고 선형에 가까운 TIFF를 다음 프로그램에서 보정합니다.</p></div>
+      </details>
+    </section>
+
+    <!-- =========================================================
+         PART 8. Siril
+         ========================================================= -->
+    <section class="part" id="siril">
+      <div class="part-head">
+        <div class="part-no"><span>08</span> 천체 스택과 선형 보정</div>
+        <h2>Siril: 캘리브레이션부터 스트레치까지</h2>
+        <p class="lead">Siril은 전경 없는 하늘 스택에 특히 강합니다. 스크립트 이름과 메뉴 위치는 버전에 따라 달라질 수 있으므로 기능의 목적을 기준으로 따라가세요.</p>
+      </div>
+
+      <div class="section">
+        <h3>스크립트로 RAW 스택하기</h3>
+        <ol class="steps">
+          <li><h4>작업 폴더 준비</h4><p>프로젝트 폴더 아래에 <code>lights</code>, <code>darks</code>, <code>flats</code>, <code>biases</code>를 만들고 해당 RAW만 복사합니다. 폴더명은 설치된 스크립트 안내를 우선합니다.</p></li>
+          <li><h4>Siril의 Home/작업 디렉터리 지정</h4><p>상위 프로젝트 폴더를 작업 디렉터리로 설정합니다. 한글·특수문자 경로에서 문제가 생기면 영문과 숫자로 된 짧은 경로를 사용합니다.</p></li>
+          <li><h4><code>Scripts → OSC_Preprocessing</code></h4><p>컬러 카메라(OSC) 표준 스크립트를 실행합니다. 프레임이 빠진 경우 설치된 <code>Without...</code> 계열 스크립트를 고르되, 무엇을 생략하는지 이름과 로그로 확인합니다.</p></li>
+          <li><h4>로그에서 실패 프레임 확인</h4><p>변환 → 캘리브레이션 → 별 검출 → 등록 → 스택 단계가 완료되는지 봅니다. 별 검출 실패가 많으면 초점·구름·노출과 임계값을 점검합니다.</p></li>
+          <li><h4>스택 결과 크롭</h4><p>정렬 때문에 생긴 검은 가장자리와 겹침이 부족한 영역을 먼저 잘라냅니다. 이후 배경 추출이 검은 테두리를 하늘로 오인하지 않게 하기 위함입니다.</p></li>
+        </ol>
+      </div>
+
+      <div class="gallery">
+        <figure class="media"><img src="assets/milkyway/1709656-03.jpg" alt="Siril 실행 화면과 스크립트 메뉴"><figcaption><b>1. Siril 작업 화면.</b> 작업 디렉터리와 설치된 스크립트를 먼저 확인합니다. 사용자 작성 <a href="https://gall.dcinside.com/mgallery/board/view/?id=digitalpicture&amp;no=1709656&amp;page=1" target="_blank" rel="noreferrer">Siril 스택·보정 글</a>.</figcaption></figure>
+        <figure class="media"><img src="assets/milkyway/1709656-07.jpg" alt="Siril에서 전처리와 정렬 과정이 진행된 화면"><figcaption><b>2. 전처리·정렬.</b> 하단 로그는 단순 메시지가 아니라 누락 프레임과 실패 원인을 찾는 기록입니다.</figcaption></figure>
+      </div>
+
+      <div class="section">
+        <h3>스택 결과를 보정하는 순서</h3>
+        <ol class="steps">
+          <li><h4>AutoStretch는 확인용으로만 사용</h4><p>화면이 어두우면 AutoStretch로 숨어 있는 신호와 그라디언트를 확인합니다. 이것만으로 저장하면 화면과 저장 결과가 다를 수 있습니다.</p></li>
+          <li><h4>Background Extraction</h4><p>배경 샘플을 자동 생성한 뒤 은하수, 성운, 전경, 밝은 별에 놓인 점을 지웁니다. 깨끗한 하늘 배경에만 고르게 남기고 보정 전후를 비교합니다.</p></li>
+          <li><h4>색상 이상 정리</h4><p>전체 배경이 녹색으로 치우친 경우 Remove Green Noise를 약하게 사용합니다. 은하수 내부의 실제 색까지 회색으로 만들지 않습니다.</p></li>
+          <li><h4>Histogram Transformation</h4><p>검은점 슬라이더로 배경을 자르지 말고, 중간톤을 여러 번 조금씩 올립니다. 히스토그램 왼쪽 끝이 잘리면 되돌립니다.</p></li>
+          <li><h4>16-bit TIFF 새 파일 저장</h4><p>색공간은 다음 프로그램과 일관되게 관리합니다. 원본 FITS 작업본과 스트레치 TIFF를 모두 남깁니다.</p><span class="result">정상 결과: 배경이 균일하고, 암부가 완전히 검지 않으며, 은하수 먼지띠가 자연스럽게 보임.</span></li>
+        </ol>
+      </div>
+
+      <figure class="media compact">
+        <img src="assets/milkyway/1709656-09.jpg" alt="Siril Background Extraction의 샘플 점이 이미지 위에 배치된 화면">
+        <figcaption><b>Background Extraction 샘플.</b> 자동 점을 그대로 사용하지 말고 은하수 구조와 전경 위의 점을 제거합니다. 배경 모델이 은하수를 먹으면 점 간격을 넓히고 차수를 낮춰 다시 시도합니다.</figcaption>
+      </figure>
+      <div class="checkpoint"><strong>Siril 통과 기준</strong><ul><li>스택 rejection 후 위성 궤적과 일시적 불빛이 줄었다.</li><li>배경 모델에 은하수 중심과 암흑대 구조가 나타나지 않는다.</li><li>히스토그램 왼쪽 끝을 자르지 않았고 배경이 완전한 검정이 아니다.</li><li>Remove Green Noise는 배경·색 균형 뒤 필요한 경우에만 약하게 적용했다.</li></ul></div>
+
+      <details>
+        <summary>수동 스택은 언제 필요한가?</summary>
+        <div><p>스크립트가 카메라 RAW를 지원하지 않거나 폴더 구성이 다르거나, 프레임별 품질 선별과 rejection 값을 직접 조정해야 할 때 사용합니다. 흐름은 RAW 변환 → master calibration 생성 → Light 캘리브레이션 → debayer → 별 정렬 → 품질 선별 → 평균 스택입니다. 처음에는 표준 스크립트로 정상 결과를 만든 뒤 수동 흐름으로 넘어가는 편이 오류를 찾기 쉽습니다.</p></div>
+      </details>
+    </section>
+
+    <!-- =========================================================
+         PART 9. GraXpert와 StarNet
+         ========================================================= -->
+    <section class="part" id="graxpert">
+      <div class="part-head">
+        <div class="part-no"><span>09</span> 배경·노이즈·별 분리</div>
+        <h2>GraXpert와 StarNet은 필요한 만큼만</h2>
+        <p class="lead">AI 도구는 강하지만, 은하수 먼지 구조와 별 주변을 결함으로 오인할 수 있습니다. 100% 확대 전후 비교와 낮은 강도에서 시작하는 습관이 중요합니다.</p>
+      </div>
+
+      <div class="section" id="graxpert-bg">
+        <h3>GraXpert Background Extraction</h3>
+        <ol class="steps">
+          <li><h4>스택·크롭된 이미지를 열기</h4><p>검은 테두리를 제거한 16/32-bit TIFF 또는 FITS를 사용합니다.</p></li>
+          <li><h4>배경 샘플 배치 확인</h4><p>은하수 중심, 암흑대, 전경에는 샘플을 두지 않습니다. 실제 하늘 배경에 골고루 놓습니다.</p></li>
+          <li><h4>낮은 복잡도에서 시작</h4><p>보간 방식과 smoothing은 기본 또는 낮은 값부터 시작하고, 미리보기에서 배경 모델에 은하수 무늬가 들어가는지 확인합니다.</p></li>
+          <li><h4>Corrected 이미지 저장</h4><p>Subtracted 모델과 Corrected 결과를 비교합니다. 배경 모델에 천체 구조가 보이면 적용하지 말고 샘플을 수정합니다.</p></li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <h3>GraXpert Denoising</h3>
+        <p>배경 추출과 디노이즈는 서로 다른 작업입니다. 배경 추출을 먼저 끝내고 필요할 때만 Denoising을 실행합니다. 강도는 0.3~0.5 같은 낮은 범위부터 비교하고, 확대했을 때 작은 별이 뭉개지거나 먼지띠가 플라스틱처럼 매끈해지면 낮춥니다.</p>
+        <figure class="media compact"><img src="assets/milkyway/1709656-27.jpg" alt="GraXpert AI에서 Denoising 작업과 Strength 값을 선택한 화면"><figcaption><b>GraXpert Denoising.</b> 모델과 버전에 따라 항목이 달라질 수 있습니다. Strength를 낮게 시작하고 적용 전 파일을 별도 저장합니다.</figcaption></figure>
+        <div class="comparison" id="denoise-comparison" aria-label="천체 이미지 확대 비교">
+          <img src="assets/milkyway/1709656-28.jpg" alt="처리 전 안드로메다 은하 확대 이미지">
+          <img class="after" src="assets/milkyway/1709656-29.jpg" alt="처리 후 안드로메다 은하 확대 이미지">
+          <span class="comparison-label after">처리 후</span><span class="comparison-label before">처리 전</span>
+          <input id="comparison-range" type="range" min="0" max="100" value="50" aria-label="전후 비교 경계 이동">
+        </div>
+        <p class="result-note">슬라이더를 움직여 같은 위치의 배경 입자, 작은 별, 은하 가장자리를 비교하세요. 이 원문 사례는 단계 간 확대 비교 방법을 보여 주는 예이며, 처리 종류와 강도는 파일마다 달라집니다.</p>
+      </div>
+
+      <div class="section" id="starnet">
+        <h3>StarNet으로 별과 은하수 분리</h3>
+        <p>StarNet은 선택적 고급 단계입니다. 별이 너무 많아 은하수 먼지띠 보정이 어려울 때 starless 이미지를 만들고, 배경과 별을 따로 조정한 뒤 다시 합칩니다.</p>
+        <ol class="steps">
+          <li><h4>정리된 16-bit TIFF를 입력</h4><p>심한 그라디언트와 색 틀어짐을 먼저 정리합니다. 버전에 따라 선형/비선형 입력 옵션을 정확히 맞춥니다.</p></li>
+          <li><h4>starless 결과 검사</h4><p>밝은 별 자리에 검은 구멍, 링, 얼룩이 있는지 봅니다. 문제가 심한 영역은 Photoshop에서 주변 구조를 참고해 약하게 정리합니다.</p></li>
+          <li><h4>별 없는 레이어 조정</h4><p>곡선, 색, Dehaze를 작은 폭으로 적용해 은하수 구조를 살립니다. 별이 없다고 과도하게 선명하게 만들지 않습니다.</p></li>
+          <li><h4>별 레이어 재결합</h4><p>별 레이어가 따로 없다면 원본에서 starless를 빼서 만들 수 있습니다. Photoshop의 Linear Dodge(Add) 계열 또는 Siril 별 재합성 기능을 사용하고 밝기를 조절합니다.</p></li>
+        </ol>
+      </div>
+      <div class="checkpoint"><strong>AI 단계 통과 기준</strong><ul><li>GraXpert 배경 모델에 실제 은하수 구조가 없다.</li><li>디노이즈 전후 100% 비교에서 작은 별과 미세 먼지띠가 남아 있다.</li><li>StarNet 별 제거 자리에 검은 구멍·링·헤일로가 눈에 띄지 않는다.</li><li>AI 모델은 첫 설치 때 다운로드가 필요할 수 있으므로 출발 전 오프라인 실행을 시험했다.</li></ul></div>
+    </section>
+
+    <!-- =========================================================
+         PART 10. Lightroom과 Photoshop
+         ========================================================= -->
+    <section class="part" id="finish">
+      <div class="part-head">
+        <div class="part-no"><span>10</span> 최종 마무리</div>
+        <h2>하늘과 전경을 따로 다듬고 자연스럽게 연결한다</h2>
+        <p class="lead">천체 전용 작업이 끝난 16-bit TIFF를 Lightroom 또는 Photoshop으로 가져옵니다. 최종 단계의 목표는 더 세게 보정하는 것이 아니라 시선과 색을 정리하는 것입니다.</p>
+      </div>
+
+      <div class="section">
+        <h3>Lightroom 권장 순서</h3>
+        <ol class="steps">
+          <li><h4>프로파일과 렌즈 보정</h4><p>색 프로파일을 정하고 색수차 제거를 확인합니다. 이미 Flat으로 비네팅을 정확히 보정했다면 렌즈 비네팅 보정이 중복되지 않게 비교합니다.</p></li>
+          <li><h4>전체 톤과 색온도</h4><p>노출, 대비, 흰색, 검정, 색온도를 작은 폭으로 조정합니다. 검정 슬라이더로 하늘을 완전한 검정으로 만들지 않습니다.</p></li>
+          <li><h4>하늘 마스크</h4><p>마스크 → 하늘 선택 후 전경 침범을 빼기 브러시로 정리합니다. Texture, Clarity, Dehaze는 각각 +5~+15 같은 작은 값부터 시작합니다.</p></li>
+          <li><h4>전경 마스크</h4><p>전경은 그림자를 조금 올리고 색 노이즈를 줄입니다. 밤인데 낮처럼 밝히면 하늘과 어울리지 않습니다.</p></li>
+          <li><h4>노이즈와 선명도</h4><p>100% 확대에서 Luminance·Color Noise를 조정하고 Masking으로 선명도가 하늘 배경 전체에 적용되지 않게 합니다.</p></li>
+          <li><h4>최종 색공간과 출력</h4><p>웹·모바일은 sRGB JPEG, 품질 85~95. 추가 편집·인쇄는 16-bit TIFF 또는 PSD/PSB 작업본을 남깁니다.</p></li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <h3>Photoshop: 하늘·전경 합성과 별 재결합</h3>
+        <ol class="steps">
+          <li><h4>파일을 레이어로 열기</h4><p>전경과 하늘 TIFF를 한 문서에 넣고 하늘을 위 레이어에 둡니다. 16-bit 문서와 같은 색공간을 유지합니다.</p></li>
+          <li><h4>레이어 자동 정렬 후 수동 확인</h4><p>별 기준과 전경 기준이 동시에 맞지 않을 수 있습니다. 하늘은 별, 전경은 지형에 맞춰 변형하고 가장자리를 충분히 남깁니다.</p></li>
+          <li><h4>레이어 마스크 추가</h4><p>하늘 레이어에 마스크를 만들고 흰색은 표시, 검정은 숨김으로 전경 경계를 정리합니다. 20~40%의 부드러운 브러시로 작은 구간을 여러 번 칠합니다.</p></li>
+          <li><h4>경계 밝기와 색 맞추기</h4><p>산 능선 주변의 밝은 띠, 나뭇가지 사이의 헤일로를 확인합니다. 하늘 레이어를 지우지 말고 마스크와 조정 레이어로 수정합니다.</p></li>
+          <li><h4>StarNet 별 레이어 합치기</h4><p>별 레이어를 상단에 놓고 Linear Dodge(Add) 계열을 시험합니다. 별이 너무 밝으면 불투명도 또는 Curves로 줄입니다.</p></li>
+        </ol>
+        <div class="callout tip"><p><strong>비파괴 원칙:</strong> 픽셀을 직접 지우기보다 레이어 마스크와 조정 레이어를 사용하세요. 마스크는 흰색이 표시, 검정이 숨김, 회색이 부분 표시입니다.</p></div>
+      </div>
+
+      <div class="section">
+        <h3>색공간과 비트 심도: 마지막에 색이 달라지는 이유</h3>
+        <div class="table-wrap"><table><thead><tr><th>단계</th><th>권장</th><th>이유</th><th>확인</th></tr></thead><tbody>
+          <tr><td>스택·천체 보정</td><td>32-bit FITS 작업본 또는 16/32-bit TIFF</td><td>강한 스트레치와 색 조정에서 계조 손실 방지</td><td>8-bit JPEG로 중간 저장하지 않기</td></tr>
+          <tr><td>Photoshop 편집</td><td>16-bit, ProPhoto RGB 또는 Adobe RGB처럼 일관된 작업공간</td><td>조정 레이어를 반복해도 밴딩 위험 감소</td><td>프로파일 ‘할당’과 ‘변환’을 혼동하지 않기</td></tr>
+          <tr><td>웹·휴대폰 출력</td><td>sRGB JPEG, 품질 85~95</td><td>브라우저와 기기 사이 색 차이를 최소화</td><td>Export 단계에서 sRGB로 변환·프로파일 포함</td></tr>
+          <tr><td>보관·재편집</td><td>FITS + PSD/PSB + 16-bit TIFF</td><td>원본과 레이어, 범용 중간본을 모두 보존</td><td>단계 번호와 버전명으로 덮어쓰기 방지</td></tr>
+        </tbody></table></div>
+        <div class="checkpoint"><strong>최종 출력 통과 기준</strong><ul><li>100% 확대와 휴대폰 크기 모두에서 별이 과도하게 날카롭지 않다.</li><li>하늘이 완전한 검정·보라·초록으로 뭉치지 않는다.</li><li>산 능선과 나뭇가지에 밝은 테두리가 없다.</li><li>웹 JPEG는 sRGB이며, 16-bit 중간본과 원본은 따로 남아 있다.</li></ul></div>
+      </div>
+
+      <figure class="media">
+        <img src="assets/milkyway/1572555-34.jpg" alt="스택과 단계별 보정을 마친 수직 은하수 최종 사진">
+        <figcaption><b>최종 결과.</b> 어두운 장소 선정, 정확한 초점, 충분한 Light, 스택, 배경 제거, 스트레치, 하늘·전경 부분 보정을 거친 예시입니다. 결과보다 각 단계의 정상 여부를 순서대로 확인하는 것이 재현성을 높입니다.</figcaption>
+      </figure>
+    </section>
+
+    <!-- =========================================================
+         PART 11. 문제 해결
+         ========================================================= -->
+    <section class="part" id="trouble">
+      <div class="part-head">
+        <div class="part-no"><span>11</span> 실패 진단</div>
+        <h2>증상 하나에 변수 하나만 바꾼다</h2>
+        <p class="lead">보정값을 여러 개 동시에 바꾸면 원인을 알 수 없습니다. 아래 표의 ‘첫 조치’부터 적용하고 다시 비교하세요.</p>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>증상</th><th>구분 방법</th><th>주요 원인</th><th>첫 조치</th></tr></thead><tbody>
+        <tr><td>별이 한 방향으로 흐름</td><td>중앙과 모서리 모두 같은 방향</td><td>셔터 과다, 삼각대 흔들림</td><td>NPF보다 20% 짧게, 센터컬럼 내리기, 인터벌 사용</td></tr>
+        <tr><td>모서리 별만 날개 모양</td><td>중앙은 점, 모서리만 퍼짐</td><td>렌즈 코마·수차</td><td>조리개 1/3~1스톱 조이기</td></tr>
+        <tr><td>모든 별이 둥글고 큼</td><td>방향성 없이 뭉개짐</td><td>초점 실패, 결로, 디노이즈 과다</td><td>MF 재초점, 렌즈 이슬 확인, 디노이즈 끄고 비교</td></tr>
+        <tr><td>전경이 물결치거나 겹침</td><td>산·나무 경계가 이중</td><td>Sequator 마스크 침범, 전경 움직임</td><td>Freeze ground와 Irregular mask 다시 지정</td></tr>
+        <tr><td>별 정렬 실패</td><td>스택 후 별이 여러 개로 갈라짐</td><td>구름, 노출 부족, 왜곡, 불량 프레임</td><td>불량 프레임 제거, 왜곡 보정 시험, 검출 로그 확인</td></tr>
+        <tr><td>검은 테두리</td><td>스택 가장자리의 불규칙한 검정</td><td>정렬 후 공통 영역 감소</td><td>배경 추출 전에 크롭, 다음 촬영은 여유 구도</td></tr>
+        <tr><td>동심원·먼지 얼룩</td><td>밝기를 올릴수록 고정 위치에 보임</td><td>Flat 부재·조건 불일치</td><td>같은 줌·초점·조리개의 균일한 Flat 재촬영</td></tr>
+        <tr><td>하늘이 초록색</td><td>배경 전체가 녹색으로 치우침</td><td>광해, 색 보정 부족</td><td>배경 추출 재확인 후 녹색 제거를 약하게</td></tr>
+        <tr><td>하늘이 보라색</td><td>그림자에 마젠타 얼룩</td><td>과한 틴트·노이즈, 광해</td><td>틴트 되돌리고 색 노이즈 감소, RGB 채널 클리핑 확인</td></tr>
+        <tr><td>배경 제거 후 은하수 약화</td><td>배경 모델에 먼지띠가 보임</td><td>샘플이 은하수 위, 모델 과적합</td><td>샘플 제거·간격 확대·낮은 차수로 재실행</td></tr>
+        <tr><td>StarNet 헤일로·구멍</td><td>밝은 별 주변에 링 또는 검은 흔적</td><td>별 분리 한계, 입력 스트레치 부적합</td><td>입력 유형 확인, starless 보정 강도 감소, 마스크 수정</td></tr>
+        <tr><td>최종 사진이 거칠고 과장됨</td><td>작은 별이 딱딱하고 먼지띠가 플라스틱 같음</td><td>Clarity·Dehaze·샤픈·디노이즈 과다</td><td>모든 강도를 절반으로 낮추고 100%와 축소 화면 비교</td></tr>
+      </tbody></table></div>
+      <div class="callout warn"><p><strong>후보정으로 복구하지 말아야 할 실패:</strong> 완전히 빗나간 초점, 길게 흐른 별, 심한 결로, 포화된 하이라이트, 큰 흔들림은 AI보다 재촬영이 빠르고 자연스럽습니다. 광해 그라디언트·약한 색 틀어짐·일부 핫픽셀·정렬 후 검은 테두리는 후처리로 해결할 수 있습니다.</p></div>
+    </section>
+
+    <!-- =========================================================
+         PART 12. 용어사전
+         ========================================================= -->
+    <section class="part" id="glossary">
+      <div class="part-head">
+        <div class="part-no"><span>12</span> 용어사전</div>
+        <h2>메뉴 이름보다 개념을 먼저 찾는다</h2>
+        <p class="lead">프로그램 버전이 달라 메뉴 위치가 바뀌어도 아래 개념과 입력·출력을 이해하면 작업 순서를 잃지 않습니다.</p>
+      </div>
+      <dl class="glossary">
+        <div><dt>선형(Linear)</dt><dd>센서 신호 비율을 아직 화면 밝기로 크게 펼치지 않은 상태. 어둡게 보여도 데이터가 없는 것이 아닙니다.</dd></div>
+        <div><dt>스트레치(Stretch)</dt><dd>희미한 천체 신호를 보이게 중간톤을 펼치는 비선형 변환. 한 번에 세게 하면 배경 클리핑이 생깁니다.</dd></div>
+        <div><dt>리드 노이즈</dt><dd>센서 신호를 읽을 때 전자 회로에서 추가되는 불확실성. ISO별 값은 카메라에 따라 다릅니다.</dd></div>
+        <div><dt>샷 노이즈</dt><dd>광자가 무작위로 도착해 생기는 통계적 흔들림. 신호량의 제곱근에 비례하며 완전히 제거할 수 없습니다.</dd></div>
+        <div><dt>그라디언트</dt><dd>광해·달빛·대기 때문에 배경 밝기와 색이 방향에 따라 달라지는 현상. 은하수 자체와 구분해야 합니다.</dd></div>
+        <div><dt>리젝션(Rejection)</dt><dd>스택 중 위성, 비행기, 일시적 불빛 같은 이상값을 제외하는 통계 처리입니다.</dd></div>
+        <div><dt>디베이어(Debayer)</dt><dd>RAW 센서의 색 필터 배열을 RGB 컬러 이미지로 변환하는 과정. 캘리브레이션 뒤 수행하는 것이 기본입니다.</dd></div>
+        <div><dt>픽셀 피치</dt><dd>센서 한 픽셀의 물리적 크기. 센서 가로 mm ÷ 가로 픽셀 수 × 1000으로 μm 단위를 구합니다.</dd></div>
+        <div><dt>적위(Declination)</dt><dd>천구에서 대상의 남북 위치. 적위 0° 부근은 고정 카메라에서 별 움직임이 가장 빠르게 기록됩니다.</dd></div>
+        <div><dt>코마</dt><dd>렌즈 수차로 모서리 별이 새나 혜성 모양으로 퍼지는 현상. 셔터를 줄이기보다 조리개를 조이는 문제입니다.</dd></div>
+        <div><dt>비네팅</dt><dd>화면 모서리가 중앙보다 어두워지는 광학적 특성. 정확한 Flat 또는 제한적으로 렌즈 프로파일로 보정합니다.</dd></div>
+        <div><dt>클리핑</dt><dd>밝거나 어두운 값이 기록 범위를 넘어 동일한 흰색·검정으로 잘리는 현상. 잘린 세부는 복구할 수 없습니다.</dd></div>
+      </dl>
+    </section>
+
+    <!-- =========================================================
+         PART 13. 현장용 한 페이지 요약
+         ========================================================= -->
+    <section class="part" id="field-card">
+      <div class="part-head">
+        <div class="part-no"><span>13</span> 현장 요약</div>
+        <h2>처음 촬영은 이 순서만 지킨다</h2>
+        <p class="lead">아래는 휴대폰으로 빠르게 확인하거나 인쇄해 가져가는 최소 절차입니다.</p>
+      </div>
+      <dl class="recipe">
+        <dt>출발 전</dt><dd>광해 지도 → 은하수 방향·시간 → 달 고도·방향 → 구름·습도·바람 → 주차·출입·안전 순으로 확인.</dd>
+        <dt>설치</dt><dd>삼각대 센터컬럼 내리기 → 구도 → RAW/M 모드/MF → 손떨림·장노출 NR 끄기.</dd>
+        <dt>초점</dt><dd>밝은 별 10배 확대 → 가장 작은 점 → 시험 RAW 100% 확인 → 초점링 고정.</dd>
+        <dt>노출</dt><dd>NPF 계산 → 20% 짧은 값도 시험 → 조리개 개방 또는 약간 조임 → ISO 1600부터 → 히스토그램 1/4~1/3.</dd>
+        <dt>연속 촬영</dt><dd>1~2초 간격 → 10장 후 버퍼·초점·이슬 확인 → 최소 15분, 권장 30~60분.</dd>
+        <dt>마무리 촬영</dt><dd>렌즈 캡을 닫고 같은 셔터·ISO의 Dark 20장. 가능하면 같은 줌·초점·조리개의 Flat 20장.</dd>
+        <dt>백업</dt><dd>원본을 두 곳에 복사 → Light/Dark/Flat/Bias 분류 → 원본 덮어쓰기 금지.</dd>
+        <dt>후처리</dt><dd>전경 있음: Sequator. 하늘 중심: Siril. 이후 배경 제거 → 디노이즈 → 스트레치 → Lightroom/Photoshop.</dd>
+      </dl>
+      <div class="callout warn"><p><strong>안전이 사진보다 먼저입니다.</strong> 야간 단독 촬영, 도로변 정차, 통제구역·사유지 진입, 절벽·방파제 가장자리 촬영을 권장하지 않습니다. 철수 시간을 정하고 동행자에게 위치를 공유하세요.</p></div>
+
+      <div class="source">
+        <h3>자료와 공식 문서</h3>
+        <p>촬영 사례와 화면 이미지는 사용자가 직접 작성한 아래 게시글을 중심으로 재구성했습니다. 프로그램 메뉴는 버전에 따라 달라질 수 있으므로 설치 버전의 공식 문서를 함께 확인하세요.</p>
+        <ul>
+          <li><a href="https://gall.dcinside.com/mgallery/board/view/?id=digitalpicture&amp;no=1572555" target="_blank" rel="noreferrer">사용자 글 — 은하수 촬영·보정</a></li>
+          <li><a href="https://gall.dcinside.com/mgallery/board/view?id=digitalpicture&amp;no=1617429" target="_blank" rel="noreferrer">사용자 글 — 적정 노출 계산</a></li>
+          <li><a href="https://gall.dcinside.com/mgallery/board/view?id=digitalpicture&amp;no=1707153" target="_blank" rel="noreferrer">사용자 글 — 딥스카이 개론</a></li>
+          <li><a href="https://gall.dcinside.com/mgallery/board/view?id=digitalpicture&amp;no=1707519" target="_blank" rel="noreferrer">사용자 글 — 무적도의 촬영</a></li>
+          <li><a href="https://gall.dcinside.com/mgallery/board/view/?id=digitalpicture&amp;no=1709656&amp;page=1" target="_blank" rel="noreferrer">사용자 글 — Siril 스택·보정</a></li>
+          <li><a href="https://siril.readthedocs.io/" target="_blank" rel="noreferrer">Siril 공식 문서</a> · <a href="https://sites.google.com/view/sequator/manual" target="_blank" rel="noreferrer">Sequator 공식 매뉴얼</a> · <a href="https://graxpert.com/docs/" target="_blank" rel="noreferrer">GraXpert 문서</a> · <a href="https://starnetastro.com/documentation/cli-installers/" target="_blank" rel="noreferrer">StarNet 문서</a></li>
+          <li><a href="https://helpx.adobe.com/kr/lightroom-classic/help/masking.html" target="_blank" rel="noreferrer">Lightroom Classic 마스크</a> · <a href="https://helpx.adobe.com/photoshop/desktop/create-masks/layer-masks/add-layer-masks.html" target="_blank" rel="noreferrer">Photoshop 레이어 마스크</a></li>
+          <li>외부 설명 이미지: <a href="https://images.nasa.gov/details/PIA10748" target="_blank" rel="noreferrer">NASA/JPL-Caltech PIA10748</a>, <a href="https://commons.wikimedia.org/wiki/File:Milky_way_map.png" target="_blank" rel="noreferrer">Pablo Carlos Budassi 은하수 지도(CC BY-SA 4.0)</a>, <a href="https://commons.wikimedia.org/wiki/File:20_minutos_bajo_la_gu%C3%ADa_de_Polaris_(14354035113).jpg" target="_blank" rel="noreferrer">Carlos Adampol Galindo 별 궤적(CC BY-SA 2.0)</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="image-lightbox" aria-label="이미지 확대 보기">
+    <img id="lightbox-image" src="assets/milkyway/1572555-01.jpg" alt="확대한 가이드 이미지">
+    <div class="lightbox-bar"><span id="lightbox-caption">이미지 설명</span><button id="lightbox-close" type="button">닫기</button></div>
+  </dialog>
+
+  <footer class="wrap">
+    <p>이 문서는 인터넷 연결 없이 본문·계산기·이미지를 사용할 수 있습니다. 외부 링크는 최신 공식 문서 확인용입니다. 계산값은 촬영 판단의 시작점이며 현장 시험 사진이 최종 기준입니다.</p>
+    <p class="print-only">인쇄본: 은하수 촬영부터 완성까지 — 오프라인 필드 가이드</p>
+  </footer>
+
+  <script>
+    // 모든 기능은 로컬에서 실행됩니다. 외부 라이브러리·API·CDN이 없습니다.
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const value = (id) => Number($(id).value);
+      const inputIds = ["sensor-w", "sensor-h", "pixels-w", "focal", "aperture", "declination", "accuracy", "read-noise", "sky-rate", "rn-factor", "plan-shutter", "target-minutes", "interval-sec", "reject-rate", "raw-mb", "dark-count", "flat-count"];
+
+      function calculate() {
+        const sensorW = value("sensor-w");
+        const sensorH = value("sensor-h");
+        const pixelsW = value("pixels-w");
+        const focal = value("focal");
+        const aperture = value("aperture");
+        const declination = value("declination");
+        const accuracy = value("accuracy");
+        const readNoise = value("read-noise");
+        const skyRate = value("sky-rate");
+        const factor = value("rn-factor");
+        const shutter = value("plan-shutter");
+        const targetMinutes = value("target-minutes");
+        const interval = value("interval-sec");
+        const rejectRate = value("reject-rate");
+        const rawMb = value("raw-mb");
+        const darkCount = value("dark-count");
+        const flatCount = value("flat-count");
+        const requiredPositive = [sensorW, sensorH, pixelsW, focal, aperture, accuracy, readNoise, skyRate, factor, shutter, targetMinutes, rawMb];
+        if (requiredPositive.some((number) => !Number.isFinite(number) || number <= 0) || Math.abs(declination) > 80 || interval < 0 || rejectRate < 0 || rejectRate >= 100 || darkCount < 0 || flatCount < 0) {
+          $("calc-error").textContent = "입력 범위를 확인하세요. 적위는 -80~80°, 불량률은 0~99%입니다.";
+          return;
+        }
+        $("calc-error").textContent = "";
+
+        const pitch = sensorW / pixelsW * 1000;
+        const diagonal = Math.hypot(sensorW, sensorH);
+        const crop = Math.hypot(36, 24) / diagonal;
+        const equivalentFocal = focal * crop;
+        const cosDec = Math.cos(Math.abs(declination) * Math.PI / 180);
+        // 정밀 NPF: 허용 흐름 × (회절 + 초점거리 항 + 픽셀 항) / (초점거리 × cos(적위))
+        const npfExact = accuracy * (16.856 * aperture + 0.0997 * focal + 13.713 * pitch) / (focal * cosDec);
+        const npfSimple = (35 * aperture + 30 * pitch) / focal;
+        const plateScale = ((206265 * (pitch / 1000) / focal) / 15) / cosDec;
+        const rule200 = 200 / equivalentFocal;
+        const rule300 = 300 / equivalentFocal;
+        const rule500 = 500 / equivalentFocal;
+        const rnMinimum = factor * readNoise ** 2 / skyRate;
+
+        $("pixel-pitch").textContent = `${pitch.toFixed(2)} μm`;
+        $("npf-result").textContent = `${npfExact.toFixed(2)}초`;
+        $("npf-simple").textContent = `${npfSimple.toFixed(2)}초`;
+        $("plate-scale").textContent = `${plateScale.toFixed(2)}초`;
+        $("rule-200").textContent = `${rule200.toFixed(2)}초`;
+        $("rule-300").textContent = `${rule300.toFixed(2)}초`;
+        $("rule-500").textContent = `${rule500.toFixed(2)}초`;
+        $("rn20-result").textContent = `${rnMinimum.toFixed(2)}초`;
+        $("calc-note").textContent = `35mm 환산 약 ${equivalentFocal.toFixed(1)}mm. 실제 셔터는 ${Math.max(.1, npfExact * .8).toFixed(1)}초와 ${npfExact.toFixed(1)}초를 각각 찍어 100% 확대 비교하세요.`;
+
+        let decision;
+        if (rnMinimum <= npfExact) {
+          decision = `RN 하한 ${rnMinimum.toFixed(1)}초가 NPF 상한 ${npfExact.toFixed(1)}초 안에 들어옵니다. 두 값 사이의 실제 셔터 단계부터 시험하세요.`;
+        } else {
+          decision = `RN 하한 ${rnMinimum.toFixed(1)}초가 NPF 상한 ${npfExact.toFixed(1)}초보다 깁니다. 고정 삼각대에서는 NPF를 넘겨 별을 흐르게 하지 말고 ${npfExact.toFixed(1)}초 이하에서 장수를 늘리세요.`;
+        }
+        $("exposure-decision").innerHTML = `<strong>판정</strong>${decision}`;
+
+        const keepFraction = 1 - rejectRate / 100;
+        const goodFrames = Math.ceil(targetMinutes * 60 / shutter);
+        const frames = Math.ceil(goodFrames / keepFraction);
+        const clockSeconds = frames * (shutter + interval);
+        const minutes = Math.floor(clockSeconds / 60);
+        const seconds = Math.round(clockSeconds % 60);
+        const storageGb = (frames + darkCount + flatCount) * rawMb / 1000;
+        $("plan-frames").textContent = `${frames.toLocaleString("ko-KR")}장`;
+        $("plan-good").textContent = `${goodFrames.toLocaleString("ko-KR")}장`;
+        $("plan-clock").textContent = `${minutes}분 ${seconds}초`;
+        $("plan-storage").textContent = `${storageGb.toFixed(1)} GB`;
+        $("plan-summary").textContent = `${shutter}초, ${interval}초 간격으로 ${frames.toLocaleString("ko-KR")}장을 찍으면 ${rejectRate}% 제외 후 약 ${targetMinutes}분의 유효 총노출을 확보합니다. Dark ${darkCount}장과 Flat ${flatCount}장을 포함해 약 ${storageGb.toFixed(1)}GB가 필요합니다.`;
+      }
+
+      document.querySelectorAll(".preset").forEach((button) => button.addEventListener("click", () => {
+        $("sensor-w").value = button.dataset.w;
+        $("sensor-h").value = button.dataset.h;
+        $("pixels-w").value = button.dataset.px;
+        if (button.dataset.focal) $("focal").value = button.dataset.focal;
+        if (button.dataset.aperture) $("aperture").value = button.dataset.aperture;
+        if (button.dataset.read) $("read-noise").value = button.dataset.read;
+        if (button.dataset.sky) $("sky-rate").value = button.dataset.sky;
+        calculate();
+      }));
+      $("calculate").addEventListener("click", calculate);
+      inputIds.forEach((id) => $(id).addEventListener("input", calculate));
+      $("print-plan").addEventListener("click", () => { location.hash = "field-card"; window.print(); });
+
+      // 본문 검색: 일치 문장을 표시하고 첫 결과로 이동합니다.
+      let activeMarks = [];
+      function clearSearch() {
+        activeMarks.forEach((mark) => mark.replaceWith(document.createTextNode(mark.textContent)));
+        activeMarks = [];
+        $("search-status").textContent = "본문 전체를 인터넷 없이 검색합니다.";
+      }
+      function searchGuide() {
+        clearSearch();
+        const query = $("guide-search").value.trim();
+        if (!query) return;
+        const candidates = document.querySelectorAll("main h2, main h3, main h4, main p, main li, main dt, main dd, main td, main summary");
+        candidates.forEach((element) => {
+          if (!element.textContent.toLocaleLowerCase("ko").includes(query.toLocaleLowerCase("ko"))) return;
+          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const index = node.data.toLocaleLowerCase("ko").indexOf(query.toLocaleLowerCase("ko"));
+            if (index < 0) continue;
+            const range = document.createRange();
+            range.setStart(node, index); range.setEnd(node, index + query.length);
+            const mark = document.createElement("mark");
+            range.surroundContents(mark); activeMarks.push(mark); break;
+          }
+        });
+        $("search-status").textContent = activeMarks.length ? `${activeMarks.length}개 문단에서 찾았습니다.` : "일치하는 내용이 없습니다.";
+        activeMarks[0]?.scrollIntoView({behavior: "smooth", block: "center"});
+      }
+      $("search-button").addEventListener("click", searchGuide);
+      $("guide-search").addEventListener("keydown", (event) => { if (event.key === "Enter") searchGuide(); });
+      $("search-clear").addEventListener("click", () => { $("guide-search").value = ""; clearSearch(); });
+
+      // 로컬 이미지 확대 보기.
+      const lightbox = $("image-lightbox");
+      document.querySelectorAll(".media img").forEach((img) => img.addEventListener("click", () => {
+        $("lightbox-image").src = img.src;
+        $("lightbox-image").alt = img.alt;
+        $("lightbox-caption").textContent = img.closest("figure")?.querySelector("figcaption")?.textContent || img.alt;
+        lightbox.showModal();
+      }));
+      $("lightbox-close").addEventListener("click", () => lightbox.close());
+      lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
+      $("comparison-range").addEventListener("input", (event) => $("denoise-comparison").style.setProperty("--split", `${event.target.value}%`));
+      calculate();
+    })();
+  </script>
 </body>
 </html>
