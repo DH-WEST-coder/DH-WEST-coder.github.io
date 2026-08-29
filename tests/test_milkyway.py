@@ -33,6 +33,9 @@ class MilkyWayGuideTests(unittest.TestCase):
 
     def test_guide_is_offline_and_uses_local_images(self) -> None:
         self.assertNotIn("<script src=", self.html)
+        self.assertNotIn("dcinside.com", self.html.lower())
+        self.assertNotRegex(self.html, r"<a\b")
+        self.assertNotRegex(self.html, r"\bhref=")
         image_paths = re.findall(r'<img\s+src="([^"]+)"', self.html)
         self.assertGreaterEqual(len(image_paths), 12)
         for relative_path in image_paths:

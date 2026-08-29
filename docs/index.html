@@ -60,7 +60,7 @@
 
     .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
     .reading { max-width: var(--reading); }
-    .skip { position: absolute; left: -9999px; }
+    .skip { position: absolute; left: -9999px; border: 0; }
     .skip:focus { left: 16px; top: 12px; z-index: 30; padding: 10px 14px; background: #fff; }
 
     /* 상단 소개 */
@@ -87,8 +87,8 @@
     .route li::before { content: counter(route, decimal-leading-zero); display: block; margin-bottom: 8px; color: #bfe3d9; font-size: 11px; }
     .toc { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(255, 253, 249, .96); backdrop-filter: blur(12px); }
     .toc nav { display: flex; gap: 22px; overflow-x: auto; padding: 13px 0; white-space: nowrap; scrollbar-width: thin; }
-    .toc a { color: var(--muted); font-size: 14px; font-weight: 800; text-decoration: none; }
-    .toc a:hover { color: var(--accent); }
+    .toc button { padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 800; white-space: nowrap; }
+    .toc button:hover { color: var(--accent); }
     .utility { padding: 18px 0; border-bottom: 1px solid var(--line); background: var(--paper-soft); }
     .utility-inner { display: grid; grid-template-columns: minmax(240px, 1fr) auto; gap: 12px; align-items: center; }
     .search-box { display: flex; gap: 8px; }
@@ -296,7 +296,7 @@
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <button class="skip" type="button" data-scroll-target="main">본문으로 건너뛰기</button>
 
   <header class="masthead">
     <div class="wrap brandbar">
@@ -347,7 +347,7 @@
   <div class="toc">
     <div class="wrap">
       <nav aria-label="문서 목차">
-        <a href="#theory">핵심 이론</a><a href="#plan">장소·날짜</a><a href="#shoot">촬영</a><a href="#npf">노출 계산실</a><a href="#frames">보정 프레임</a><a href="#workflow">OS별 흐름</a><a href="#sequator">Sequator</a><a href="#siril">Siril</a><a href="#graxpert">GraXpert·StarNet</a><a href="#finish">Adobe 마무리</a><a href="#trouble">문제 해결</a><a href="#glossary">용어사전</a><a href="#field-card">현장 요약</a>
+        <button type="button" data-scroll-target="theory">핵심 이론</button><button type="button" data-scroll-target="plan">장소·날짜</button><button type="button" data-scroll-target="shoot">촬영</button><button type="button" data-scroll-target="npf">노출 계산실</button><button type="button" data-scroll-target="frames">보정 프레임</button><button type="button" data-scroll-target="workflow">OS별 흐름</button><button type="button" data-scroll-target="sequator">Sequator</button><button type="button" data-scroll-target="siril">Siril</button><button type="button" data-scroll-target="graxpert">GraXpert·StarNet</button><button type="button" data-scroll-target="finish">Adobe 마무리</button><button type="button" data-scroll-target="trouble">문제 해결</button><button type="button" data-scroll-target="glossary">용어사전</button><button type="button" data-scroll-target="field-card">현장 요약</button>
       </nav>
     </div>
   </div>
@@ -388,11 +388,11 @@
       <div class="gallery">
         <figure class="media">
           <img src="assets/external/milky-way-concept-nasa.jpg" alt="위에서 내려다본 막대나선형 은하수 개념도">
-          <figcaption><b>우리가 촬영하는 띠의 정체.</b> 태양계는 은하수 원반 내부에 있기 때문에 밤하늘에서는 은하 원반을 옆으로 바라본 빛의 띠로 보입니다. 은하 중심 방향은 별과 먼지가 밀집해 사진에서 가장 밝고 복잡하게 나타납니다. 이미지: NASA/JPL-Caltech, <a href="https://images.nasa.gov/details/PIA10748" target="_blank" rel="noreferrer">PIA10748</a>.</figcaption>
+          <figcaption><b>우리가 촬영하는 띠의 정체.</b> 태양계는 은하수 원반 내부에 있기 때문에 밤하늘에서는 은하 원반을 옆으로 바라본 빛의 띠로 보입니다. 은하 중심 방향은 별과 먼지가 밀집해 사진에서 가장 밝고 복잡하게 나타납니다. 이미지: NASA/JPL-Caltech, PIA10748.</figcaption>
         </figure>
         <figure class="media">
           <img src="assets/external/star-trails-cc-by-sa.jpg" alt="북극성 주변으로 원호를 그린 별 궤적 장노출 사진">
-          <figcaption><b>별 흐름이 생기는 이유.</b> 카메라가 고정된 동안 지구가 자전하면 별은 천구의 극을 중심으로 이동해 선으로 기록됩니다. 은하수 촬영에서는 이 선이 눈에 띄기 전 셔터를 닫고 여러 장을 쌓습니다. 사진: Carlos Adampol Galindo, <a href="https://commons.wikimedia.org/wiki/File:20_minutos_bajo_la_gu%C3%ADa_de_Polaris_(14354035113).jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a>, CC BY-SA 2.0.</figcaption>
+          <figcaption><b>별 흐름이 생기는 이유.</b> 카메라가 고정된 동안 지구가 자전하면 별은 천구의 극을 중심으로 이동해 선으로 기록됩니다. 은하수 촬영에서는 이 선이 눈에 띄기 전 셔터를 닫고 여러 장을 쌓습니다. 사진: Carlos Adampol Galindo, Wikimedia Commons, CC BY-SA 2.0.</figcaption>
         </figure>
       </div>
 
@@ -401,13 +401,13 @@
         <p>사진에서 밝고 굵게 보이는 부분은 궁수자리 방향의 은하 중심부입니다. 여름철 한국에서 남쪽 하늘을 향해 촬영하는 이유도 이 방향이 지평선 위로 올라오기 때문입니다. 검게 갈라진 부분은 빈 공간이 아니라 뒤쪽 별빛을 가리는 성간 먼지입니다. 보정할 때 이 암흑대를 노이즈나 광해로 오인해 지우지 않는 것이 중요합니다.</p>
         <figure class="media compact">
           <img src="assets/external/milky-way-map-cc-by-sa.png" alt="태양의 위치, 은하 중심, 나선팔과 별자리 방향이 표시된 은하수 지도">
-          <figcaption><b>은하수 구조 지도.</b> 태양은 중심이 아니라 Orion Spur 부근에 있으며, 지구에서 궁수자리 방향을 보면 밝은 중심부를 향하게 됩니다. 지도: Pablo Carlos Budassi, <a href="https://commons.wikimedia.org/wiki/File:Milky_way_map.png" target="_blank" rel="noreferrer">Wikimedia Commons</a>, CC BY-SA 4.0, 변경 없음.</figcaption>
+          <figcaption><b>은하수 구조 지도.</b> 태양은 중심이 아니라 Orion Spur 부근에 있으며, 지구에서 궁수자리 방향을 보면 밝은 중심부를 향하게 됩니다. 지도: Pablo Carlos Budassi, Wikimedia Commons, CC BY-SA 4.0, 변경 없음.</figcaption>
         </figure>
       </div>
 
       <figure class="media">
         <img src="assets/milkyway/1572555-01.jpg" alt="어두운 밤하늘 아래 수직으로 솟은 은하수 최종 사진">
-        <figcaption><b>완성 결과 예시.</b> 핵심은 한 장의 과도한 밝기가 아니라 충분한 총노출과 단계별 보정입니다. 사용자 작성 <a href="https://gall.dcinside.com/mgallery/board/view/?id=digitalpicture&amp;no=1572555" target="_blank" rel="noreferrer">은하수 촬영·보정 글</a>의 촬영 결과.</figcaption>
+        <figcaption><b>완성 결과 예시.</b> 핵심은 한 장의 과도한 밝기가 아니라 충분한 총노출과 단계별 보정입니다. 사용자 작성 은하수 촬영·보정 자료의 촬영 결과입니다.</figcaption>
       </figure>
 
       <details>
@@ -646,14 +646,14 @@
       </div>
 
       <div class="gallery">
-        <figure class="media"><img src="assets/milkyway/1617429-01.jpg" alt="적정 노출 계산 자료에서 NPF 관련 값을 입력한 화면"><figcaption><b>NPF 계산 자료.</b> 센서 크기와 화소수로 픽셀 피치를 구하고 실제 초점거리와 조리개를 반영합니다. 사용자 작성 <a href="https://gall.dcinside.com/mgallery/board/view?id=digitalpicture&amp;no=1617429" target="_blank" rel="noreferrer">적정 노출 계산 글</a>.</figcaption></figure>
+        <figure class="media"><img src="assets/milkyway/1617429-01.jpg" alt="적정 노출 계산 자료에서 NPF 관련 값을 입력한 화면"><figcaption><b>NPF 계산 자료.</b> 센서 크기와 화소수로 픽셀 피치를 구하고 실제 초점거리와 조리개를 반영한 사용자 작성 자료입니다.</figcaption></figure>
         <figure class="media"><img src="assets/milkyway/1572555-02.jpg" alt="카메라 ISO에 따른 입력 환산 리드 노이즈 그래프"><figcaption><b>ISO와 리드 노이즈 예시.</b> 급격히 노이즈가 낮아지는 지점은 촬영 ISO 후보를 정하는 참고값입니다. 그래프는 Photons to Photos 기반 사용자 자료입니다.</figcaption></figure>
       </div>
 
       <details>
         <summary>심화: ISO 불변성과 RN20은 어떻게 쓰나?</summary>
         <div>
-          <p><strong>ISO 불변성</strong>은 특정 ISO 이상에서 카메라 내부 증폭의 이득이 작아지는 특성을 말합니다. <a href="https://www.photonstophotos.net/Charts/RN_e.htm" target="_blank" rel="noreferrer">Photons to Photos</a>의 Input-referred Read Noise 그래프에서 큰 폭으로 떨어지는 ISO를 후보로 삼되, 별 하이라이트가 잘리지 않는지도 확인합니다.</p>
+          <p><strong>ISO 불변성</strong>은 특정 ISO 이상에서 카메라 내부 증폭의 이득이 작아지는 특성을 말합니다. Photons to Photos의 Input-referred Read Noise 그래프에서 큰 폭으로 떨어지는 ISO를 후보로 삼되, 별 하이라이트가 잘리지 않는지도 확인합니다.</p>
           <p><strong>RN20</strong>은 하늘 배경 신호의 포톤 노이즈가 리드 노이즈보다 충분히 커지도록 최소 단일 노출을 판단하는 방법입니다. 이 문서는 <code>t = 20 × readNoise² ÷ skyRate</code>를 사용합니다. 하늘 배경 신호량과 그 신호의 제곱근인 샷 노이즈를 같은 값으로 혼동하면 안 됩니다.</p>
           <p>Sky Background Calculator 같은 도구의 입력은 카메라 게인·리드 노이즈·하늘 밝기 오차에 민감합니다. RN20 시간이 NPF보다 길다면 고정 삼각대에서는 RN20을 맞추려고 별을 흐르게 하지 말고, NPF 셔터를 유지한 채 장수를 늘리거나 더 어두운 장소로 이동합니다. 원문 사례의 61MP 풀프레임, 24mm f/2.8, 적위 0°, 리드 노이즈 1.4e⁻, 하늘 배경률 8.54e⁻/px/s에서는 정밀 NPF 약 4.2초와 RN20 약 4.6초가 나와 실제 4초가 합리적 시작값입니다.</p>
         </div>
@@ -822,7 +822,7 @@
       </div>
 
       <div class="gallery">
-        <figure class="media"><img src="assets/milkyway/1709656-03.jpg" alt="Siril 실행 화면과 스크립트 메뉴"><figcaption><b>1. Siril 작업 화면.</b> 작업 디렉터리와 설치된 스크립트를 먼저 확인합니다. 사용자 작성 <a href="https://gall.dcinside.com/mgallery/board/view/?id=digitalpicture&amp;no=1709656&amp;page=1" target="_blank" rel="noreferrer">Siril 스택·보정 글</a>.</figcaption></figure>
+        <figure class="media"><img src="assets/milkyway/1709656-03.jpg" alt="Siril 실행 화면과 스크립트 메뉴"><figcaption><b>1. Siril 작업 화면.</b> 작업 디렉터리와 설치된 스크립트를 먼저 확인합니다. 사용자 작성 Siril 스택·보정 자료의 화면입니다.</figcaption></figure>
         <figure class="media"><img src="assets/milkyway/1709656-07.jpg" alt="Siril에서 전처리와 정렬 과정이 진행된 화면"><figcaption><b>2. 전처리·정렬.</b> 하단 로그는 단순 메시지가 아니라 누락 프레임과 실패 원인을 찾는 기록입니다.</figcaption></figure>
       </div>
 
@@ -1022,14 +1022,14 @@
         <h3>자료와 공식 문서</h3>
         <p>촬영 사례와 화면 이미지는 사용자가 직접 작성한 아래 게시글을 중심으로 재구성했습니다. 프로그램 메뉴는 버전에 따라 달라질 수 있으므로 설치 버전의 공식 문서를 함께 확인하세요.</p>
         <ul>
-          <li><a href="https://gall.dcinside.com/mgallery/board/view/?id=digitalpicture&amp;no=1572555" target="_blank" rel="noreferrer">사용자 글 — 은하수 촬영·보정</a></li>
-          <li><a href="https://gall.dcinside.com/mgallery/board/view?id=digitalpicture&amp;no=1617429" target="_blank" rel="noreferrer">사용자 글 — 적정 노출 계산</a></li>
-          <li><a href="https://gall.dcinside.com/mgallery/board/view?id=digitalpicture&amp;no=1707153" target="_blank" rel="noreferrer">사용자 글 — 딥스카이 개론</a></li>
-          <li><a href="https://gall.dcinside.com/mgallery/board/view?id=digitalpicture&amp;no=1707519" target="_blank" rel="noreferrer">사용자 글 — 무적도의 촬영</a></li>
-          <li><a href="https://gall.dcinside.com/mgallery/board/view/?id=digitalpicture&amp;no=1709656&amp;page=1" target="_blank" rel="noreferrer">사용자 글 — Siril 스택·보정</a></li>
-          <li><a href="https://siril.readthedocs.io/" target="_blank" rel="noreferrer">Siril 공식 문서</a> · <a href="https://sites.google.com/view/sequator/manual" target="_blank" rel="noreferrer">Sequator 공식 매뉴얼</a> · <a href="https://graxpert.com/docs/" target="_blank" rel="noreferrer">GraXpert 문서</a> · <a href="https://starnetastro.com/documentation/cli-installers/" target="_blank" rel="noreferrer">StarNet 문서</a></li>
-          <li><a href="https://helpx.adobe.com/kr/lightroom-classic/help/masking.html" target="_blank" rel="noreferrer">Lightroom Classic 마스크</a> · <a href="https://helpx.adobe.com/photoshop/desktop/create-masks/layer-masks/add-layer-masks.html" target="_blank" rel="noreferrer">Photoshop 레이어 마스크</a></li>
-          <li>외부 설명 이미지: <a href="https://images.nasa.gov/details/PIA10748" target="_blank" rel="noreferrer">NASA/JPL-Caltech PIA10748</a>, <a href="https://commons.wikimedia.org/wiki/File:Milky_way_map.png" target="_blank" rel="noreferrer">Pablo Carlos Budassi 은하수 지도(CC BY-SA 4.0)</a>, <a href="https://commons.wikimedia.org/wiki/File:20_minutos_bajo_la_gu%C3%ADa_de_Polaris_(14354035113).jpg" target="_blank" rel="noreferrer">Carlos Adampol Galindo 별 궤적(CC BY-SA 2.0)</a>.</li>
+          <li>사용자 작성 자료 — 은하수 촬영·보정</li>
+          <li>사용자 작성 자료 — 적정 노출 계산</li>
+          <li>사용자 작성 자료 — 딥스카이 개론</li>
+          <li>사용자 작성 자료 — 무적도의 촬영</li>
+          <li>사용자 작성 자료 — Siril 스택·보정</li>
+          <li>Siril 공식 문서 · Sequator 공식 매뉴얼 · GraXpert 문서 · StarNet 문서</li>
+          <li>Lightroom Classic 마스크 · Photoshop 레이어 마스크</li>
+          <li>외부 설명 이미지: NASA/JPL-Caltech PIA10748, Pablo Carlos Budassi 은하수 지도(CC BY-SA 4.0), Carlos Adampol Galindo 별 궤적(CC BY-SA 2.0).</li>
         </ul>
       </div>
     </section>
@@ -1168,6 +1168,9 @@
       $("search-button").addEventListener("click", searchGuide);
       $("guide-search").addEventListener("keydown", (event) => { if (event.key === "Enter") searchGuide(); });
       $("search-clear").addEventListener("click", () => { $("guide-search").value = ""; clearSearch(); });
+      document.querySelectorAll("[data-scroll-target]").forEach((button) => button.addEventListener("click", () => {
+        document.getElementById(button.dataset.scrollTarget)?.scrollIntoView({behavior: "smooth", block: "start"});
+      }));
 
       // 로컬 이미지 확대 보기.
       const lightbox = $("image-lightbox");
